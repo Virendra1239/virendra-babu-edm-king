@@ -1,0 +1,3715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<meta name="description" content="Listen to Bhojpuri, Hindi, Bhakti and EDM remix music on VirendraBabuEdmKing. Discover DJ remixes, browse remixer folders and play the latest uploads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VirendraBabuEdmKing — DJ Remix Portal">
+<meta property="og:description" content="Discover Bhojpuri, Hindi, Bhakti and EDM remixes from DJs. Browse remixer folders and listen to new uploads.">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="L--HeSRsiGaDj9uJKlH3f9XM9PwQpUZbCiaIpncVV9g">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2a5f'/%3E%3Cstop offset='1' stop-color='%23ff7a18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0d18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M22 24l10 18 10-18' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>VirendraBabuEdmKing — DJ Remix Portal</title>
+<style>
+:root {
+  --bg: #070911;
+  --bg2: #0d101d;
+  --card: #121627;
+  --card2: #181e33;
+  --bdr: rgba(255,255,255,.08);
+  --bdr2: rgba(255,255,255,.15);
+  --txt: #f3f5fc;
+  --mut: #9aa3bd;
+  --accent: #ff2a5f;
+  --accent2: #ff6b2b;
+  --acc-glow: rgba(255,42,95,.28);
+  --cyan: #22d3ee;
+  --amber: #fbbf24;
+  --ok: #10b981;
+  --err: #ef4444;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --nav-h: 64px;
+  --mnav-h: 64px;
+  --play-h: 74px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body[data-theme="cyan"] {
+  --accent: #06b6d4;
+  --accent2: #3b82f6;
+  --acc-glow: rgba(6,182,212,.28);
+}
+body[data-theme="lime"] {
+  --accent: #84cc16;
+  --accent2: #10b981;
+  --acc-glow: rgba(132,204,22,.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--txt); font-family: var(--font); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, var(--acc-glow), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(34,211,238,.10), transparent 32%),
+    linear-gradient(180deg, #070911 0%, #090c17 100%);
+  color: var(--txt);
+  line-height: 1.45;
+  padding-bottom: calc(var(--play-h) + var(--safe-b) + 28px);
+  overflow-x: hidden;
+}
+svg { display: inline-block; vertical-align: middle; flex-shrink: 0; max-width: 100%; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; padding: 0; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(34,211,238,.25);
+}
+a { color: inherit; text-decoration: none; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* Error Banner */
+#err-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #7f1d1d; color: #fff; padding: 12px 16px;
+  display: none; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: .86rem; border-bottom: 2px solid #ef4444;
+}
+#err-banner.show { display: flex; flex-wrap: wrap; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--nav-h);
+  padding: 0 clamp(12px, 2.5vw, 28px);
+  padding-top: var(--safe-t);
+  background: rgba(7,9,17,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bdr);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer;
+  min-width: 0;
+}
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 18px var(--acc-glow);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.brand-name { font-size: clamp(.95rem, 1.3vw, 1.15rem); font-weight: 900; letter-spacing: -.01em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-sub { font-size: .65rem; color: var(--mut); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+.top-search {
+  flex: 1 1 200px; max-width: 360px; position: relative; display: flex; align-items: center;
+  min-width: 48px;
+}
+.top-search input {
+  width: 100%; height: 38px; padding: 0 14px 0 38px;
+  border-radius: 99px; background: var(--card); border: 1px solid var(--bdr2);
+  font-size: 14px; color: var(--txt); outline: none;
+}
+.top-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--acc-glow); }
+.top-search .s-ico { position: absolute; left: 12px; color: var(--mut); pointer-events: none; }
+
+.nav-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 12px; border-radius: 99px;
+  font-size: .82rem; font-weight: 700; color: var(--mut);
+  background: transparent; border: 1px solid transparent; transition: .18s ease;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--txt); background: var(--card); border-color: var(--bdr); }
+.nav-btn.act {
+  color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 4px 16px var(--acc-glow);
+}
+.nav-btn.adm-pill { border-color: var(--bdr2); background: var(--card); color: var(--txt); }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+  font-size: .68rem; font-weight: 900; line-height: 1;
+}
+.badge-amber { background: var(--amber); color: #1c1917; }
+.badge-red { background: var(--err); color: #fff; }
+.badge-ok { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,.45); }
+.badge-cyan { background: rgba(34,211,238,.15); color: #67e8f9; border: 1px solid rgba(34,211,238,.35); }
+.badge-pulse { animation: pulseB 1.6s infinite; }
+@keyframes pulseB { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* Main Container */
+.wrap {
+  width: 100%; max-width: 1460px; margin: 0 auto;
+  padding: clamp(12px, 2vw, 24px) clamp(12px, 2.5vw, 28px);
+}
+
+/* Status Pill Row */
+.db-strip {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px; font-size: .76rem; color: var(--mut);
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px; font-size: .72rem; font-weight: 700;
+  border: 1px solid var(--bdr2); background: var(--card); color: var(--txt);
+  white-space: nowrap;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.dot.warn { background: var(--amber); }
+
+/* Quick Stats Strip */
+.qstats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 14px); margin-bottom: 18px;
+}
+.qstat {
+  background: linear-gradient(145deg, var(--card), var(--bg2));
+  border: 1px solid var(--bdr); border-radius: var(--r-md);
+  padding: clamp(10px, 1.5vw, 16px); display: flex; flex-direction: column; gap: 2px;
+}
+.qstat-val { font-size: clamp(1.15rem, 2.2vw, 1.7rem); font-weight: 900; line-height: 1.15; }
+.qstat-lbl { font-size: .72rem; color: var(--mut); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; padding: 8px 16px; border-radius: var(--r-sm);
+  font-size: .85rem; font-weight: 700; border: 1px solid var(--bdr2);
+  background: var(--card2); color: var(--txt); transition: .15s ease; white-space: nowrap;
+}
+.btn:hover { background: #222a47; transform: translateY(-1px); }
+.btn:active { transform: scale(.98); }
+.btn-pri {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent; color: #fff; box-shadow: 0 6px 18px var(--acc-glow);
+}
+.btn-pri:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+.btn-ok { background: rgba(16,185,129,.18); border-color: rgba(16,185,129,.55); color: #6ee7b7; }
+.btn-ok:hover { background: rgba(16,185,129,.3); }
+.btn-warn { background: rgba(251,191,36,.15); border-color: rgba(251,191,36,.5); color: #fde68a; }
+.btn-warn:hover { background: rgba(251,191,36,.26); }
+.btn-del { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.55); color: #fca5a5; }
+.btn-del:hover { background: rgba(239,68,68,.3); }
+.btn-cyan { background: rgba(34,211,238,.14); border-color: rgba(34,211,238,.45); color: #67e8f9; }
+.btn-sm { min-height: 32px; padding: 5px 10px; font-size: .76rem; }
+.btn-icon { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; }
+
+/* Hero Spotlight */
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--bdr2);
+  background:
+    radial-gradient(circle at 85% 20%, var(--acc-glow), transparent 48%),
+    linear-gradient(135deg, #13182d 0%, #0b0e1a 100%);
+  padding: clamp(16px, 2.8vw, 32px);
+  margin-bottom: 20px;
+}
+.hero-grid {
+  display: grid; grid-template-columns: minmax(140px, 240px) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 28px); align-items: center;
+}
+.hero-art {
+  width: 100%; max-width: 240px; border-radius: var(--r-md); overflow: hidden;
+  border: 2px solid rgba(255,255,255,.16); background: var(--bg2);
+  box-shadow: 0 12px 34px rgba(0,0,0,.5);
+}
+.hero-art img { display: block; width: 100%; height: auto; }
+.hero-art.cover { aspect-ratio: 1/1; }
+.hero-art.cover img { height: 100%; object-fit: cover; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 99px; font-size: .72rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+  letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px;
+}
+.hero-title { font-size: clamp(1.35rem, 3vw, 2.3rem); font-weight: 900; margin: 0 0 10px; line-height: 1.15; }
+.meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.mchip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700;
+  border: 1px solid var(--bdr); background: rgba(255,255,255,.04);
+}
+.mchip-rem { color: #67e8f9; border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.1); cursor: pointer; }
+.mchip-rem:hover { background: rgba(34,211,238,.22); }
+.mchip-size { color: #fde68a; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.1); }
+.mchip-dl { color: #6ee7b7; border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); }
+.mchip-cat { color: #f5d0fe; border-color: rgba(217,70,239,.35); background: rgba(217,70,239,.1); }
+.hero-empty { text-align: center; padding: clamp(20px, 4vw, 44px) 16px; }
+.hero-empty h1 { font-size: clamp(1.35rem, 3vw, 2.15rem); margin: 0 0 10px; font-weight: 900; }
+.hero-empty p { color: var(--mut); max-width: 600px; margin: 0 auto 18px; font-size: .95rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hero-empty .hero-actions { justify-content: center; }
+
+/* Section Head & Toolbar */
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin: 20px 0 12px;
+}
+.sec-title { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px; }
+.cat-strip {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+  scrollbar-width: thin;
+}
+.cat-pill {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 99px;
+  font-size: .8rem; font-weight: 700; color: var(--mut);
+  background: var(--card); border: 1px solid var(--bdr); transition: .15s ease;
+}
+.cat-pill:hover { color: var(--txt); border-color: var(--bdr2); }
+.cat-pill.act {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent; color: #fff;
+}
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 12px;
+}
+.select-in, .txt-in, .txt-area {
+  background: var(--bg2); border: 1px solid var(--bdr2); color: var(--txt);
+  border-radius: var(--r-sm); padding: 9px 12px; font-size: 16px; outline: none;
+  width: 100%;
+}
+.select-in:focus, .txt-in:focus, .txt-area:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--acc-glow); }
+.select-sm { width: auto; padding: 7px 12px; font-size: .82rem; }
+.vtog { display: inline-flex; background: var(--card); border: 1px solid var(--bdr); border-radius: var(--r-sm); overflow: hidden; }
+.vtog button { padding: 7px 11px; font-size: .78rem; font-weight: 700; color: var(--mut); }
+
+/* Track List Rows */
+.song-list { display: flex; flex-direction: column; gap: 10px; }
+.srow {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px; align-items: center;
+  padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--card); border: 1px solid var(--bdr);
+  transition: .16s ease;
+}
+.srow:hover { border-color: var(--bdr2); background: var(--card2); }
+.srow.playing { border-color: var(--accent); box-shadow: 0 0 20px var(--acc-glow); }
+.sthumb {
+  position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden;
+  background: var(--bg2); border: 1px solid var(--bdr2); cursor: pointer;
+}
+.sthumb img { width: 100%; height: 100%; object-fit: contain; background: #05070e; }
+.sthumb img.cover { object-fit: cover; }
+.sthumb img.contain { object-fit: contain; }
+.sinfo { min-width: 0; }
+.stitle {
+  font-weight: 800; font-size: .95rem; margin: 0 0 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.stitle:hover { color: var(--cyan); }
+.smeta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sacts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Track Grid Cards */
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+}
+.scard {
+  background: var(--card); border: 1px solid var(--bdr); border-radius: var(--r-md);
+  overflow: hidden; display: flex; flex-direction: column; transition: .18s ease;
+}
+.scard:hover { transform: translateY(-2px); border-color: var(--bdr2); background: var(--card2); }
+.scard.playing { border-color: var(--accent); box-shadow: 0 0 22px var(--acc-glow); }
+.scard-art { position: relative; background: var(--bg2); overflow: hidden; cursor: pointer; }
+.scard-art img { display: block; width: 100%; height: auto; }
+.scard-art.cover { aspect-ratio: 1/1; }
+.scard-art.cover img { height: 100%; object-fit: cover; }
+.scard-badge { position: absolute; top: 8px; left: 8px; }
+.scard-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.scard-title { font-weight: 800; font-size: .92rem; line-height: 1.3; margin: 0; cursor: pointer; }
+.scard-acts { display: flex; gap: 6px; margin-top: auto; align-items: center; }
+
+/* Empty Box */
+.empty-box {
+  background: var(--card); border: 1px dashed var(--bdr2); border-radius: var(--r-md);
+  padding: 28px 16px; text-align: center; color: var(--mut);
+}
+
+/* Cards / Forms */
+.card {
+  background: var(--card); border: 1px solid var(--bdr);
+  border-radius: var(--r-lg); padding: clamp(14px, 2vw, 22px); margin-bottom: 16px;
+}
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fg { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.fg label { font-size: .78rem; font-weight: 700; color: var(--mut); }
+.fg small { font-size: .72rem; color: var(--mut); }
+
+/* Song Request Box */
+.req-box {
+  margin-top: 22px; background: linear-gradient(135deg, rgba(34,211,238,.06), var(--card));
+  border: 1px solid var(--bdr2); border-radius: var(--r-lg); padding: clamp(14px, 2vw, 22px);
+}
+
+/* Remixer Folders (Bottom of Main Page) */
+.rf-sec {
+  margin-top: 26px; padding: clamp(14px, 2.2vw, 24px);
+  border-radius: var(--r-lg); border: 1px solid var(--bdr2);
+  background: linear-gradient(155deg, rgba(24,30,51,.95), rgba(10,12,22,.98));
+}
+.rf-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
+}
+.rf-card {
+  background: var(--bg2); border: 1px solid var(--bdr2); border-radius: var(--r-md);
+  padding: 14px; cursor: pointer; transition: .16s ease; display: flex; flex-direction: column; gap: 8px;
+}
+.rf-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(34,211,238,.12); }
+.rf-ico {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(34,211,238,.22), rgba(255,42,95,.22));
+  border: 1px solid rgba(34,211,238,.4); display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+}
+.rf-name { font-weight: 900; font-size: .96rem; }
+.rf-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.rf-subtabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.rf-subbtn {
+  padding: 6px 12px; border-radius: 99px; font-size: .78rem; font-weight: 700;
+  background: var(--card); border: 1px solid var(--bdr); color: var(--mut);
+}
+.rf-subbtn.act { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+/* Bottom Add Remixer Portal */
+.ar-sec {
+  margin-top: 22px; padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--r-lg); border: 1px solid var(--accent);
+  background:
+    radial-gradient(circle at 90% 10%, var(--acc-glow), transparent 52%),
+    linear-gradient(135deg, rgba(23,26,43,.97), rgba(11,13,24,.98));
+  box-shadow: 0 0 28px rgba(255,42,95,.14);
+}
+.ar-steps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0 18px; }
+.ar-step {
+  flex: 1 1 180px; display: flex; align-items: center; gap: 9px;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--bg2); border: 1px solid var(--bdr2);
+  font-size: .8rem; font-weight: 700; color: var(--mut);
+}
+.ar-step.done { border-color: rgba(16,185,129,.55); background: rgba(16,185,129,.1); color: #6ee7b7; }
+.ar-step.cur { border-color: var(--accent); background: rgba(255,42,95,.12); color: #fff; }
+.ar-num {
+  width: 24px; height: 24px; border-radius: 99px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card2); border: 1px solid var(--bdr2); font-size: .72rem; font-weight: 900;
+}
+.ar-step.done .ar-num { background: var(--ok); color: #052e16; border-color: transparent; }
+.ar-step.cur .ar-num { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* Upload Studio */
+.up-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr); gap: clamp(12px, 2vw, 22px); align-items: start; }
+.dropzone {
+  border: 2px dashed var(--bdr2); border-radius: var(--r-md); padding: 18px;
+  text-align: center; background: var(--bg2); cursor: pointer; transition: .15s ease;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--cyan); background: rgba(34,211,238,.08); }
+.dropzone.drag-over { border-color: var(--accent); background: rgba(255,42,95,.12); box-shadow: 0 0 0 3px var(--acc-glow); }
+.pbar { width: 100%; height: 8px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-top: 8px; }
+.pbar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); width: 0%; transition: width .2s; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.preset-btn {
+  padding: 5px 10px; border-radius: 99px; font-size: .74rem; font-weight: 700;
+  background: var(--card2); border: 1px solid var(--bdr); color: var(--txt);
+}
+.preset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.save-path {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .75rem; padding: 8px 10px; border-radius: 8px;
+  background: #05070e; border: 1px solid var(--bdr); color: #67e8f9; margin-top: 6px; word-break: break-all;
+}
+
+/* Admin Layout */
+.adm-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+.adm-side {
+  position: sticky; top: calc(var(--nav-h) + 12px);
+  background: var(--card); border: 1px solid var(--bdr); border-radius: var(--r-lg); padding: 10px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.adm-tab {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: var(--r-sm);
+  font-size: .84rem; font-weight: 700; color: var(--mut); text-align: left;
+}
+.adm-tab:hover { background: var(--card2); color: var(--txt); }
+.adm-tab.act { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--bdr); border-radius: var(--r-md); padding: 14px;
+}
+.kpi.click { cursor: pointer; }
+.kpi.click:hover { border-color: var(--amber); }
+.kpi-val { font-size: 1.55rem; font-weight: 900; }
+.kpi-lbl { font-size: .74rem; color: var(--mut); font-weight: 700; }
+.urgent-bar {
+  background: linear-gradient(135deg, rgba(251,191,36,.16), rgba(255,42,95,.12));
+  border: 1px solid rgba(251,191,36,.5); border-radius: var(--r-md); padding: 14px; margin-bottom: 16px;
+}
+.pending-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: var(--r-sm); background: rgba(7,9,17,.65);
+  border: 1px solid var(--bdr2); margin-top: 8px;
+}
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--bdr); border-radius: var(--r-md); background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 660px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--bdr); vertical-align: middle; }
+th { background: var(--bg2); color: var(--mut); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
+tr:last-child td { border-bottom: none; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; font-size: .78rem; margin-bottom: 8px; }
+.bar-track { height: 10px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 99px; }
+
+/* Auth Card */
+.auth-wrap { max-width: 520px; margin: 18px auto; }
+.str-bar { height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; margin-top: 4px; }
+.str-bar > div { height: 100%; width: 0%; transition: .2s; }
+.pw-row { position: relative; display: flex; align-items: center; }
+.pw-row input { padding-right: 44px; }
+.pw-eye { position: absolute; right: 10px; color: var(--mut); padding: 4px; }
+
+/* Footer */
+.footer {
+  margin-top: 28px; padding: 18px clamp(12px, 2.5vw, 28px);
+  border-top: 1px solid var(--bdr); color: var(--mut); font-size: .8rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.foot-links button {
+  padding: 5px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--bdr);
+  color: var(--txt); font-size: .74rem; font-weight: 700;
+}
+
+/* Mini Player */
+.mini {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+  min-height: var(--play-h);
+  padding: 8px clamp(10px, 2vw, 22px) calc(8px + var(--safe-b));
+  background: rgba(11,14,26,.95); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--bdr2);
+  display: none; align-items: center; justify-content: space-between; gap: 12px;
+}
+.mini.show { display: flex; }
+.mini-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 200px; }
+.mini-art { width: 46px; height: 46px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: var(--bg2); }
+.mini-art img { width: 100%; height: 100%; object-fit: contain; background: #05070e; }
+.mini-mid { flex: 1.4 1 240px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mini-ctrls { display: flex; align-items: center; gap: 10px; }
+.mini-seek { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 440px; font-size: .72rem; color: var(--mut); }
+.mini-seek input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+.mini-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.mob-mp-btns { display: none; gap: 6px; align-items: center; }
+
+/* Mobile Bottom Nav */
+.mnav {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 85;
+  height: calc(var(--mnav-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  background: rgba(7,9,17,.96); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--bdr2);
+  justify-content: space-around; align-items: center;
+}
+.mnav-btn {
+  position: relative; flex: 1; height: var(--mnav-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: .64rem; font-weight: 700; color: var(--mut);
+}
+.mnav-btn.act { color: var(--accent); }
+.mnav-btn .mbadge { position: absolute; top: 8px; right: calc(50% - 18px); }
+
+/* Modals & Bottom Sheets */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(3,4,10,.78); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-bg.is-open { display: flex; }
+.modal {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--bdr2); border-radius: var(--r-lg);
+  padding: clamp(16px, 2.4vw, 24px); box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.modal-head h3 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+
+/* TV Big Screen Mode */
+#tv-mode {
+  position: fixed; inset: 0; z-index: 250; display: none;
+  background: radial-gradient(circle at 50% 35%, var(--acc-glow), transparent 55%), #05070e;
+  padding: clamp(20px, 4vw, 60px); flex-direction: column; justify-content: space-between;
+}
+#tv-mode.is-open { display: flex; }
+.tv-center { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); margin: auto 0; }
+.tv-art { width: clamp(180px, 28vw, 380px); height: fit-content; border-radius: 22px; overflow: hidden; border: 3px solid var(--accent); box-shadow: 0 0 60px var(--acc-glow); }
+.tv-art img { display: block; width: 100%; height: auto; }
+.eq-bars { display: flex; align-items: flex-end; gap: 6px; height: 48px; margin-top: 16px; }
+.eq-bars span { width: 9px; border-radius: 99px; background: linear-gradient(180deg, var(--cyan), var(--accent)); height: 18%; transition: height .15s; }
+.eq-bars.run span:nth-child(1) { animation: eqA .7s infinite alternate; }
+.eq-bars.run span:nth-child(2) { animation: eqB .55s infinite alternate; }
+.eq-bars.run span:nth-child(3) { animation: eqC .85s infinite alternate; }
+.eq-bars.run span:nth-child(4) { animation: eqA .6s .15s infinite alternate; }
+.eq-bars.run span:nth-child(5) { animation: eqB .75s .1s infinite alternate; }
+.eq-bars.run span:nth-child(6) { animation: eqC .5s .2s infinite alternate; }
+@keyframes eqA { from { height: 18%; } to { height: 95%; } }
+@keyframes eqB { from { height: 28%; } to { height: 78%; } }
+@keyframes eqC { from { height: 15%; } to { height: 100%; } }
+
+/* Toasts */
+#toasts {
+  position: fixed; right: 14px; bottom: calc(var(--play-h) + var(--safe-b) + 14px);
+  z-index: 300; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 28px));
+}
+.toast {
+  background: #14192e; border: 1px solid var(--bdr2); border-left: 4px solid var(--accent);
+  color: var(--txt); padding: 11px 14px; border-radius: 10px;
+  font-size: .82rem; box-shadow: 0 10px 28px rgba(0,0,0,.5);
+}
+.toast.ok { border-left-color: var(--ok); }
+.toast.warn { border-left-color: var(--amber); }
+.toast.err { border-left-color: var(--err); }
+.toast a { color: var(--cyan); font-weight: 800; text-decoration: underline; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .adm-layout { grid-template-columns: 1fr; }
+  .adm-side { position: static; flex-direction: row; overflow-x: auto; }
+  .adm-tab { white-space: nowrap; }
+  .up-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation:
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+  .nav-links { display: none; }
+  .top-search { max-width: none; }
+  .mnav { display: flex; }
+  body { padding-bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 24px); }
+  .mini { bottom: calc(var(--mnav-h) + var(--safe-b)); padding-bottom: 8px; }
+  #toasts { bottom: calc(var(--mnav-h) + var(--play-h) + var(--safe-b) + 12px); }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { max-width: 220px; margin: 0 auto; }
+  .hero-grid .meta-row, .hero-grid .hero-actions { justify-content: center; }
+  .qstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 56px minmax(0, 1fr); }
+  .sthumb { width: 56px; height: 56px; }
+  .sacts { grid-column: 1 / -1; justify-content: flex-start; }
+  .mini-right { display: none; }
+  .mini-mid { display: none; }
+  .mob-mp-btns { display: flex; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+
+/* Drag and Drop States */
+.drag-over {
+  border-color: var(--accent) !important;
+  background: rgba(255,42,95,.08) !important;
+}
+.drag-hidden { opacity: 0.2; pointer-events: none; }
+.drop-active {
+  border-color: var(--cyan) !important;
+  background: rgba(34,211,238,.12) !important;
+}
+
+/* Error Recovery Banner */
+#err-banner {
+  animation: slideDown .4s ease-out forwards;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Header Search */
+.top-search {
+  animation: fadeIn .4s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nav Links */
+.nav-links {
+  animation: fadeIn .4s ease-out forwards;
+}
+.nav-btn {
+  animation: fadeInUp .4s ease-out forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.topbar {
+  animation: slideDown .4s ease-out forwards;
+}
+
+/* Hero Section */
+.hero {
+  animation: fadeIn .6s ease-out forwards;
+}
+.hero-title {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-tag {
+  animation: fadeInUp .6s ease-out forwards;
+}
+.hero-grid {
+  animation: fadeInUp .6s ease-out forwards;
+}
+
+/* Section Heads */
+.sec-head {
+  animation: fadeIn .4s ease-out forwards;
+}
+
+/* Tables */
+.tbl-wrap {
+  animation: fadeIn .4s ease-out forwards;
+}
+table {
+  animation: fadeIn .4s ease-out forwards;
+}
+th, td {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Modals */
+.modal-bg {
+  animation: fadeIn .4s ease-out forwards;
+}
+.modal {
+  animation: slideUp .4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TV Mode */
+#tv-mode {
+  animation: fadeIn .6s ease-out forwards;
+}
+
+/* Toasts */
+#toasts {
+  animation: fadeIn .4s ease-out forwards;
+}
+.toast {
+  animation: fadeInUp .4s ease-out forwards;
+}
+
+/* Mobile Layout Safeguards */
+@media (max-width: 820px) {
+  .topbar { gap: 8px; padding-inline: 10px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { max-width: 150px; font-size: .9rem; }
+  .top-search input { height: 36px; }
+  .footer { display: none; }
+}
+@media (max-width: 480px) {
+  .brand-name { max-width: 112px; }
+  .top-search input::placeholder { color: transparent; }
+  .qstat { min-height: 72px; }
+  .hero-title { overflow-wrap: anywhere; }
+  .sec-head { align-items: flex-start; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 18px; }
+  .wrap { max-width: 1820px; padding-inline: clamp(32px, 4vw, 72px); }
+}
+</style>
+</head>
+<body data-theme="red">
+
+<!-- Global Error Recovery Banner -->
+<div id="err-banner" role="alert">
+  <span id="err-msg">An unexpected error occurred.</span>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-sm" onclick="document.getElementById('err-banner').classList.remove('show')">Dismiss</button>
+    <button class="btn btn-sm btn-del" onclick="resetCorruptedStorage()">Reset Local Data &amp; Reload</button>
+  </div>
+</div>
+
+<!-- Top Navigation Header -->
+<header class="topbar">
+  <div class="brand" onclick="goPage('home')" tabindex="0" role="button" aria-label="VirendraBabuEdmKing Home">
+    <div class="brand-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name" id="hdr-brand">VirendraBabuEdmKing</span>
+      <span class="brand-sub" id="hdr-sub">DJ Remix &amp; EDM Portal</span>
+    </div>
+  </div>
+
+  <div class="top-search">
+    <span class="s-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <input type="search" id="global-search" placeholder="Search song, remixer, folder..." oninput="onGlobalSearch(this.value)">
+  </div>
+
+  <nav class="nav-links" id="desk-nav" aria-label="Main Navigation"></nav>
+</header>
+
+<!-- Main Dynamic Container -->
+<main class="wrap" id="app-root">
+  <div class="card" style="text-align:center;padding:36px 18px;">
+    <h2 style="margin:0 0 8px;">VirendraBabuEdmKing Loading...</h2>
+    <p style="color:#9aa3bd;margin:0;">Preparing DJ Remix Portal &amp; Local Media Engine.</p>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div>
+    <strong>© 2026 <span id="ftr-brand">VirendraBabuEdmKing</span></strong> · Mobile Phone Download Ready · <span id="screen-badge" class="pill" style="font-size:.68rem;">Viewport</span>
+  </div>
+  <div class="foot-links">
+    <button onclick="goPage('home')">Home</button>
+    <button onclick="jumpToSection('remixer-folders-sec')">Folders</button>
+    <button onclick="jumpToSection('add-remixer-sec')">Add Remixer</button>
+    <button onclick="goPage('favorites')">Favorites</button>
+    <button onclick="goPage('history')">History</button>
+    <button onclick="openTvMode()">TV Mode</button>
+    <button onclick="goPage('admin')">Admin Panel</button>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mnav" id="mob-nav" aria-label="Mobile Navigation"></nav>
+
+<!-- Persistent Mini Audio Player -->
+<div class="mini" id="mini-player" aria-label="Audio Player">
+  <div class="mini-info" onclick="openTvMode()" style="cursor:pointer;">
+    <div class="mini-art" id="mp-art"></div>
+    <div style="min-width:0;">
+      <div id="mp-title" style="font-weight:800;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Not Playing</div>
+      <div id="mp-meta" style="font-size:.72rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+    </div>
+  </div>
+  <div class="mini-mid">
+    <div class="mini-ctrls">
+      <button class="btn btn-icon btn-sm" onclick="playPrev()" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="btn btn-pri btn-icon" id="mp-play-btn" onclick="togglePlay()" aria-label="Play or Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="btn btn-icon btn-sm" onclick="playNext()" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button class="btn btn-icon btn-sm" id="mp-loop-btn" onclick="toggleLoop()" aria-label="Loop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </div>
+    <div class="mini-seek">
+      <span id="mp-cur">0:00</span>
+      <input type="range" id="mp-range" min="0" max="100" value="0" oninput="seekAudio(this.value)">
+      <span id="mp-dur">0:00</span>
+    </div>
+  </div>
+  <div class="mini-right">
+    <button class="btn btn-sm btn-ok" onclick="saveCurrentSong()">⬇ Save</button>
+    <button class="btn btn-sm btn-cyan" onclick="openCurrentSongSaveHelper()" title="Phone Download Helper">📲</button>
+    <button class="btn btn-sm" onclick="openTvMode()" title="TV Big Screen Mode">TV</button>
+  </div>
+  <!-- Mobile quick controls -->
+  <div class="mob-mp-btns">
+    <button class="btn btn-pri btn-icon" onclick="togglePlay()" aria-label="Play/Pause" id="mp-play-mob"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="btn btn-icon btn-ok" onclick="saveCurrentSong()" aria-label="Download">⬇</button>
+  </div>
+</div>
+
+<!-- TV Mode Fullscreen Overlay -->
+<div id="tv-mode" role="dialog" aria-label="TV Big Screen Player">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <strong style="font-size:1.15rem;color:var(--cyan);">📺 VirendraBabuEdmKing — TV Mode</strong>
+    <button class="btn btn-del" onclick="closeTvMode()">✕ Exit TV Mode (Esc)</button>
+  </div>
+  <div class="tv-center">
+    <div class="tv-art" id="tv-art"></div>
+    <div style="max-width:540px;">
+      <div class="hero-tag" id="tv-cat">DJ REMIX</div>
+      <h1 id="tv-title" style="font-size:clamp(1.7rem,3.6vw,3rem);margin:0 0 12px;line-height:1.12;">No Song Playing</h1>
+      <div class="meta-row" id="tv-meta"></div>
+      <div class="eq-bars" id="tv-eq"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+        <button class="btn" onclick="playPrev()">⏮ Prev</button>
+        <button class="btn btn-pri" id="tv-play-btn" onclick="togglePlay()">▶ Play / Pause</button>
+        <button class="btn" onclick="playNext()">Next ⏭</button>
+        <button class="btn btn-ok" onclick="saveCurrentSong()">⬇ Download</button>
+        <button class="btn btn-cyan" onclick="openCurrentSongSaveHelper()">📲 Phone Save</button>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--mut);font-size:.82rem;">Use Arrow Keys for remote navigation · Space Play/Pause · Esc to close</div>
+</div>
+
+<!-- Modal Container -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true"></div>
+</div>
+
+<!-- Toast Stack -->
+<div id="toasts" aria-live="polite"></div>
+
+<audio id="audio-el" preload="auto"></audio>
+
+<script src="supabase-config.js"></script>
+<script>
+window.__vbedmSupabaseSdkReady = new Promise(resolve => {
+  const config = window.SUPABASE_CONFIG || {};
+  if (!String(config.url || '').trim() || !String(config.anonKey || '').trim()) { resolve(); return; }
+  const sdk = document.createElement('script');
+  sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  sdk.onload = resolve;
+  sdk.onerror = resolve;
+  document.head.appendChild(sdk);
+});
+</script>
+<script>
+(function() {
+  'use strict';
+
+  /* =====================================================================
+     1. SAFE STORAGE & GLOBAL ERROR RECOVERY
+     ===================================================================== */
+  const memStore = {};
+  function makeStorage(type) {
+    try {
+      const s = window[type];
+      const t = '__vb_t__';
+      s.setItem(t, '1'); s.removeItem(t);
+      return {
+        ok: true,
+        get: (k) => { try { return s.getItem(k); } catch(e) { return memStore[type+':'+k] ?? null; } },
+        set: (k, v) => { try { s.setItem(k, v); } catch(e) { memStore[type+':'+k] = String(v); } },
+        del: (k) => { try { s.removeItem(k); } catch(e) { delete memStore[type+':'+k]; } }
+      };
+    } catch(e) {
+      return {
+        ok: false,
+        get: (k) => memStore[type+':'+k] ?? null,
+        set: (k, v) => { memStore[type+':'+k] = String(v); },
+        del: (k) => { delete memStore[type+':'+k]; }
+      };
+    }
+  }
+  const LS = makeStorage('localStorage');
+  const SS = makeStorage('sessionStorage');
+
+  window.addEventListener('error', (ev) => {
+    const b = document.getElementById('err-banner');
+    const m = document.getElementById('err-msg');
+    if (b && m) { m.textContent = 'Runtime error: ' + (ev.message || 'Check console'); b.classList.add('show'); }
+  });
+  window.addEventListener('unhandledrejection', (ev) => {
+    const b = document.getElementById('err-banner');
+    const m = document.getElementById('err-msg');
+    if (b && m) { m.textContent = 'Async error: ' + (ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason)); b.classList.add('show'); }
+  });
+
+  window.resetCorruptedStorage = function() {
+    LS.del('vb_edm_db_v4');
+    SS.del('vb_edm_sess_v4');
+    location.reload();
+  };
+
+  /* =====================================================================
+     2. PURE-JS SHA-256 (Synchronous, works on file://, HTTP, HTTPS)
+     ===================================================================== */
+  function sha256Hex(ascii) {
+    function rrot(v, a) { return (v >>> a) | (v << (32 - a)); }
+    const mathPow = Math.pow, maxWord = mathPow(2, 32);
+    let i, j, result = '';
+    const words = [], asciiBitLength = ascii.length * 8;
+    let hash = sha256Hex.h = sha256Hex.h || [];
+    const k = sha256Hex.k = sha256Hex.k || [];
+    let primeCounter = k.length;
+    const isComposite = {};
+    for (let cand = 2; primeCounter < 64; cand++) {
+      if (!isComposite[cand]) {
+        for (i = 0; i < 313; i += cand) isComposite[i] = cand;
+        hash[primeCounter] = (mathPow(cand, .5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(cand, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) j = j & 0xff;
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    let h = hash.slice(0, 8);
+    for (j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16), oldHash = h.slice(0);
+      for (i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = h[0], e = h[4];
+        const t1 = h[7] + (rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rrot(w15, 7) ^ rrot(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rrot(w2, 17) ^ rrot(w2, 19) ^ (w2 >>> 10))) | 0);
+        const t2 = (rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+        h = [(t1 + t2) | 0].concat(h);
+        h[4] = (h[4] + t1) | 0;
+        h.length = 8;
+      }
+      for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        const b = (h[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+  function makeSalt() {
+    try {
+      const a = new Uint8Array(12);
+      crypto.getRandomValues(a);
+      return Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
+    } catch(e) {
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+  }
+  function hashPw(pw, salt) { return sha256Hex(salt + '::VBEDM::' + String(pw)); }
+  function uid(p) { return (p || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
+
+  const cloudConfig = window.SUPABASE_CONFIG || {};
+  const cloudConfigured = !!(String(cloudConfig.url || '').trim() || String(cloudConfig.anonKey || '').trim());
+  const cloudConfigValid = !!(String(cloudConfig.url || '').trim() && String(cloudConfig.anonKey || '').trim());
+  const cloudMode = cloudConfigured;
+  let supabaseClient = null;
+  let cloudUser = null;
+  let cloudAdmin = null;
+  let cloudReady = false;
+  let cloudChannel = null;
+  let cloudRealtimeWarned = false;
+
+  /* =====================================================================
+     3. DATABASE STATE (Zero Default Songs & Zero Default Remixers!)
+     ===================================================================== */
+  const DB_KEY = 'vb_edm_db_v4';
+  const SESS_KEY = 'vb_edm_sess_v4';
+  const PRESET_CATS = [
+    { name: 'Bhojpuri', icon: '🔥' },
+    { name: 'Hindi', icon: '🎧' },
+    { name: 'Bhakti', icon: '🙏' },
+    { name: 'Competition', icon: '🏆' },
+    { name: 'EDM Trance', icon: '⚡' },
+    { name: 'Humming Bass', icon: '🔊' },
+    { name: 'DJ Dialogue', icon: '🎤' }
+  ];
+
+  function createFreshDB() {
+    return {
+      schemaVersion: 5,
+      site_settings: {
+        brandName: 'VirendraBabuEdmKing',
+        tagline: 'DJ Remix & EDM Portal',
+        theme: 'red'
+      },
+      admin_auth: {
+        isClaimed: false,
+        ownerName: '',
+        username: '',
+        gmail: '',
+        mobile: '',
+        salt: '',
+        passwordHash: '',
+        recoverySalt: '',
+        recoveryHash: '',
+        failedAttempts: 0,
+        lockUntil: 0,
+        createdAt: null
+      },
+      categories: PRESET_CATS.map(c => ({
+        id: uid('cat'), name: c.name, icon: c.icon, createdBy: 'System', createdAt: Date.now()
+      })),
+      remixers: [],
+      songs: [],
+      song_requests: [],
+      download_logs: [],
+      user_favorites: [],
+      activity_logs: []
+    };
+  }
+
+  let db = loadDB(); window.db = db;
+  let session = loadSession();
+
+  function loadDB() {
+    const raw = LS.get(DB_KEY);
+    if (!raw) return createFreshDB();
+    try {
+      const parsed = JSON.parse(raw);
+      const base = createFreshDB();
+      const needsThumbnailFitMigration = (parsed.schemaVersion || 0) < 5;
+      return {
+        ...base,
+        ...parsed,
+        schemaVersion: 5,
+        site_settings: { ...base.site_settings, ...(parsed.site_settings || {}) },
+        admin_auth: { ...base.admin_auth, ...(parsed.admin_auth || {}) },
+        categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories,
+        remixers: Array.isArray(parsed.remixers) ? parsed.remixers : [],
+        songs: Array.isArray(parsed.songs) ? parsed.songs.map(song => ({
+          ...song,
+          thumbFit: needsThumbnailFitMigration ? 'contain' : (song.thumbFit || 'contain')
+        })) : [],
+        song_requests: Array.isArray(parsed.song_requests) ? parsed.song_requests : [],
+        download_logs: Array.isArray(parsed.download_logs) ? parsed.download_logs : [],
+        user_favorites: Array.isArray(parsed.user_favorites) ? parsed.user_favorites : [],
+        activity_logs: Array.isArray(parsed.activity_logs) ? parsed.activity_logs : []
+      };
+    } catch(e) {
+      return createFreshDB();
+    }
+  }
+  function saveDB() {
+    try { LS.set(DB_KEY, JSON.stringify(db)); } catch(e) { toast('Storage quota full — large files stay in Media Vault.', 'warn'); }
+  }
+  function loadSession() {
+    try {
+      const r = SS.get(SESS_KEY) || LS.get(SESS_KEY);
+      return r ? JSON.parse(r) : null;
+    } catch(e) { return null; }
+  }
+  function saveSession(s) {
+    session = s;
+    if (s) {
+      const str = JSON.stringify(s);
+      SS.set(SESS_KEY, str); LS.set(SESS_KEY, str);
+    } else {
+      SS.del(SESS_KEY); LS.del(SESS_KEY);
+    }
+  }
+  function addLog(msg) {
+    db.activity_logs.unshift({ id: uid('log'), msg, at: Date.now() });
+    if (db.activity_logs.length > 200) db.activity_logs.length = 200;
+  }
+
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === DB_KEY || ev.key === SESS_KEY) {
+      db = loadDB(); window.db = db;
+      session = loadSession();
+      validateSession();
+      renderAll();
+    }
+  });
+
+  /* =====================================================================
+     4. INDEXEDDB MEDIA VAULT (Persistent Audio & Thumbnail Blobs)
+     ===================================================================== */
+  let idbPromise = null;
+  function getIDB() {
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      try {
+        const req = indexedDB.open('VirendraMediaDB', 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('media')) d.createObjectStore('media', { keyPath: 'id' });
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      } catch(e) { resolve(null); }
+    });
+    return idbPromise;
+  }
+  async function putMedia(id, blob, meta) {
+    const d = await getIDB();
+    if (!d) return false;
+    return new Promise((res) => {
+      try {
+        const tx = d.transaction('media', 'readwrite');
+        tx.objectStore('media').put({ id, blob, meta: meta || {}, size: blob.size || 0, type: blob.type || '', at: Date.now() });
+        tx.oncomplete = () => res(true);
+        tx.onerror = () => res(false);
+      } catch(e) { res(false); }
+    });
+  }
+  async function getMedia(id) {
+    if (!id) return null;
+    const d = await getIDB();
+    if (!d) return null;
+    return new Promise((res) => {
+      try {
+        const tx = d.transaction('media', 'readonly');
+        const req = tx.objectStore('media').get(id);
+        req.onsuccess = () => res(req.result || null);
+        req.onerror = () => res(null);
+      } catch(e) { res(null); }
+    });
+  }
+  async function delMedia(id) {
+    if (!id) return;
+    const d = await getIDB();
+    if (!d) return;
+    try {
+      const tx = d.transaction('media', 'readwrite');
+      tx.objectStore('media').delete(id);
+    } catch(e) {}
+  }
+  async function listAllMedia() {
+    const d = await getIDB();
+    if (!d) return [];
+    return new Promise((res) => {
+      try {
+        const tx = d.transaction('media', 'readonly');
+        const req = tx.objectStore('media').getAll();
+        req.onsuccess = () => res(req.result || []);
+        req.onerror = () => res([]);
+      } catch(e) { res([]); }
+    });
+  }
+
+  /* =====================================================================
+     5. ROLE & APPROVAL HELPERS
+     ===================================================================== */
+  function isAdminLoggedIn() {
+    if (cloudMode) return !!(cloudReady && cloudAdmin && cloudUser);
+    return !!(session && session.role === 'admin' && db.admin_auth.isClaimed);
+  }
+  function getLoggedRemixer() {
+    if (!session || session.role !== 'remixer') return null;
+    return db.remixers.find(r => r.id === session.id) || null;
+  }
+  function isApprovedRemixer() {
+    const r = getLoggedRemixer();
+    return !!(r && r.status === 'approved');
+  }
+  function canUpload() {
+    if (cloudMode) return isAdminLoggedIn();
+    return isAdminLoggedIn() || isApprovedRemixer();
+  }
+  function validateSession() {
+    if (session && session.role === 'remixer') {
+      if (!db.remixers.some(r => r.id === session.id)) saveSession(null);
+    }
+    if (session && session.role === 'admin' && !db.admin_auth.isClaimed) {
+      saveSession(null);
+    }
+  }
+  function getPublicSongs() {
+    return db.songs.filter(s => {
+      if (s.status === 'draft') return false;
+      if (s.ownerType === 'admin') return true;
+      const r = db.remixers.find(x => x.id === s.remixerId);
+      return r && r.status === 'approved';
+    });
+  }
+  function getPendingRemixers() {
+    return db.remixers.filter(r => r.status === 'pending');
+  }
+
+  async function verifyCloudAdmin(user) {
+    if (!supabaseClient || !user) return null;
+    const { data, error } = await supabaseClient.from('cloud_admins')
+      .select('user_id, display_name').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;
+    return data;
+  }
+  function cloudSongFromRow(row) {
+    const old = db.songs.find(song => song.id === row.id);
+    const publicUrl = row.audio_path
+      ? supabaseClient.storage.from('edm-audio').getPublicUrl(row.audio_path).data.publicUrl
+      : '';
+    const thumbUrl = row.thumb_path
+      ? supabaseClient.storage.from('edm-audio').getPublicUrl(row.thumb_path).data.publicUrl
+      : '';
+    return {
+      ...(old || {}), id: row.id, title: row.title, category: row.category || 'EDM Trance',
+      ownerType: 'admin', remixerId: '__admin__', remixerName: row.remixer_name || 'Owner Admin',
+      audioMediaId: null, audioFileName: row.audio_file_name || '', audioExt: (row.audio_file_name || '').split('.').pop() || 'mp3',
+      audioUrl: publicUrl, audioPath: row.audio_path || '', cloudOwnerId: row.owner_id,
+      thumbUrl, thumbPath: row.thumb_path || '', thumbFit: row.thumb_fit || 'contain',
+      cloudSynced: true, bpm: row.bpm || 132, sizeBytes: Number(row.size_bytes) || 0,
+      downloads: Number(row.downloads) || 0, status: row.status || 'published',
+      createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+    };
+  }
+  function mergeCloudSong(row, persist) {
+    const incoming = cloudSongFromRow(row);
+    const index = db.songs.findIndex(song => song.id === incoming.id && song.cloudSynced);
+    if (index >= 0) db.songs[index] = incoming;
+    else db.songs.unshift(incoming);
+    if (persist !== false) saveDB();
+  }
+  function removeCloudSong(id) {
+    const before = db.songs.length;
+    db.songs = db.songs.filter(song => !(song.id === id && song.cloudSynced));
+    if (db.songs.length !== before) {
+      db.user_favorites = db.user_favorites.filter(songId => songId !== id);
+      if (currentSongId === id) { audioEl.pause(); currentSongId = null; }
+      saveDB(); renderAll(); syncPlayerUI();
+    }
+  }
+  async function refreshCloudSongs() {
+    if (!cloudMode || !supabaseClient) return;
+    const { data, error } = await supabaseClient.from('cloud_songs').select('*')
+      .eq('status', 'published').order('created_at', { ascending: false });
+    if (error) throw error;
+    const remoteIds = new Set((data || []).map(row => row.id));
+    (data || []).forEach(row => mergeCloudSong(row, false));
+    const previousCount = db.songs.length;
+    db.songs = db.songs.filter(song => !song.cloudSynced || remoteIds.has(song.id));
+    if (db.songs.length !== previousCount) {
+      const liveIds = new Set(db.songs.map(song => song.id));
+      db.user_favorites = db.user_favorites.filter(id => liveIds.has(id));
+      if (currentSongId && !liveIds.has(currentSongId)) { audioEl.pause(); currentSongId = null; }
+    }
+    saveDB();
+    renderAll();
+  }
+  function startCloudRealtime() {
+    if (!supabaseClient || cloudChannel) return Promise.resolve();
+    return new Promise(resolve => {
+      let settled = false;
+      let timer = null;
+      const finish = () => { if (!settled) { settled = true; if (timer) clearTimeout(timer); resolve(); } };
+      cloudChannel = supabaseClient.channel('vbedm-cloud-songs')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'cloud_songs' }, payload => {
+          if (payload.eventType === 'DELETE') removeCloudSong(payload.old && payload.old.id);
+          else if (payload.new && payload.new.status === 'published') {
+            mergeCloudSong(payload.new);
+            renderAll();
+          } else if (payload.new && payload.new.id) removeCloudSong(payload.new.id);
+        })
+        .subscribe(status => {
+          if (status === 'SUBSCRIBED') finish();
+          if ((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') && !cloudRealtimeWarned) {
+            cloudRealtimeWarned = true;
+            toast('Cloud realtime connection failed. Songs remain available from the last refresh.', 'warn');
+            finish();
+          }
+        });
+      timer = setTimeout(finish, 5000);
+    });
+  }
+  async function initializeCloud() {
+    cloudReady = false;
+    if (!cloudConfigValid) {
+      cloudReady = true;
+      toast('Supabase cloud setup is incomplete. Provide both Project URL and anon/publishable key; cloud publishing stays disabled.', 'err');
+      return;
+    }
+    if (window.__vbedmSupabaseSdkReady) await window.__vbedmSupabaseSdkReady;
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      cloudReady = true;
+      toast('Cloud mode is configured, but Supabase JS did not load. Check your internet/CDN access.', 'err');
+      return;
+    }
+    try {
+      supabaseClient = window.supabase.createClient(cloudConfig.url.trim(), cloudConfig.anonKey.trim());
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      cloudUser = data.session && data.session.user ? data.session.user : null;
+      if (cloudUser) {
+        let allowlistCheckFailed = false;
+        try { cloudAdmin = await verifyCloudAdmin(cloudUser); }
+        catch (allowError) { console.error('Cloud allowlist check failed:', allowError); cloudAdmin = null; allowlistCheckFailed = true; }
+        if (!cloudAdmin) {
+          await supabaseClient.auth.signOut();
+          cloudUser = null;
+          toast(allowlistCheckFailed ? 'Could not verify cloud admin access. Check network and RLS setup.' : 'This Supabase account is not allowlisted as a cloud admin.', 'err');
+        }
+      }
+      cloudReady = true;
+      await startCloudRealtime();
+      try { await refreshCloudSongs(); }
+      catch (fetchError) { console.error('Cloud song refresh failed:', fetchError); toast('Could not load cloud songs: ' + esc(fetchError.message || fetchError), 'err'); }
+      supabaseClient.auth.onAuthStateChange((event, authSession) => {
+        if (event === 'SIGNED_OUT') {
+          cloudUser = null; cloudAdmin = null; cloudReady = true;
+          renderAll();
+        } else if (event === 'TOKEN_REFRESHED' && authSession && authSession.user) {
+          setTimeout(async () => {
+            try { cloudUser = authSession.user; cloudAdmin = await verifyCloudAdmin(cloudUser); }
+            catch(e) { cloudAdmin = null; }
+            if (!cloudAdmin) await supabaseClient.auth.signOut();
+            cloudReady = true; renderAll();
+          }, 0);
+        }
+      });
+    } catch (error) {
+      cloudReady = true;
+      cloudUser = null; cloudAdmin = null;
+      console.error('Cloud initialization failed:', error);
+      toast('Cloud connection setup failed: ' + esc(error.message || error), 'err');
+    }
+  }
+
+  /* =====================================================================
+     6. UTILITIES, SVG POSTER & PURE-JS WAV SYNTH ENGINE
+     ===================================================================== */
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function jsArg(s) {
+    return esc(JSON.stringify(String(s ?? '')));
+  }
+  function fmtBytes(b) {
+    const n = Number(b) || 0;
+    if (n <= 0) return '0 KB';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function fmtDate(ts) {
+    if (!ts) return '—';
+    try { return new Date(ts).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
+    catch(e) { return new Date(ts).toDateString(); }
+  }
+  function safeFile(name) {
+    return String(name || 'Track').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'Track';
+  }
+  function makePosterDataUrl(title, remixer, cat, color) {
+    const c1 = color || '#ff2a5f';
+    const c2 = '#22d3ee';
+    const t = esc((title || 'DJ REMIX').slice(0, 26));
+    const r = esc((remixer || db.site_settings.brandName).slice(0, 26));
+    const ct = esc((cat || 'EDM').toUpperCase().slice(0, 16));
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">'
+      + '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0d19"/><stop offset="1" stop-color="#19112b"/></linearGradient>'
+      + '<radialGradient id="gl" cx="50%" cy="35%" r="55%"><stop offset="0" stop-color="' + c1 + '" stop-opacity="0.72"/><stop offset="1" stop-color="' + c1 + '" stop-opacity="0"/></radialGradient></defs>'
+      + '<rect width="600" height="600" fill="url(#bg)"/>'
+      + '<rect width="600" height="600" fill="url(#gl)"/>'
+      + '<circle cx="300" cy="245" r="128" fill="none" stroke="' + c2 + '" stroke-width="4" stroke-opacity="0.55"/>'
+           + '<circle cx="300" cy="245" r="92" fill="rgba(0,0,0,0.42)" stroke="' + c1 + '" stroke-width="8"/>'
+      + '<text x="300" y="256" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="38" fill="#fff">DJ</text>'
+      + '<rect x="175" y="42" width="250" height="40" rx="20" fill="' + c1 + '"/>'
+      + '<text x="300" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#fff">' + ct + '</text>'
+      + '<text x="300" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34" fill="#fff">' + t + '</text>'
+      + '<text x="300" y="492" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="' + c2 + '">' + r + '</text>'
+      + '<text x="300" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="15" fill="#9aa3bd">VIRENDRABABUEDMKING</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function getSongThumb(s) {
+    return s.thumbDataUrl || s.thumbUrl || makePosterDataUrl(s.title, s.remixerName, s.category, '#ff2a5f');
+  }
+
+  /* Synchronous Pure-JS WAV Synth (10s playable EDM kick+bass WAV) */
+  function buildSynthWavBlob(bpm) {
+    const sr = 22050, dur = 10, n = sr * dur;
+    const bps = Math.max(80, Math.min(180, Number(bpm) || 132)) / 60;
+    const buf = new ArrayBuffer(44 + n * 2);
+    const v = new DataView(buf);
+    const ws = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+    const notes = [55, 55, 65.41, 49];
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const beat = t * bps;
+      const bf = beat - Math.floor(beat);
+      const kickEnv = Math.exp(-bf * 14);
+      const kick = Math.sin(2 * Math.PI * (45 + 115 * Math.exp(-bf * 22)) * t) * kickEnv * 0.72;
+      const note = notes[Math.floor(beat / 4) % notes.length];
+      const bass = Math.sin(2 * Math.PI * note * t) * (0.35 + 0.15 * Math.sin(2 * Math.PI * bps * t));
+      const hat = ((Math.sin(i * 12.9898) * 43758.5453) % 1) * Math.exp(-((beat * 2) % 1) * 32) * 0.18;
+      let smp = kick + bass + hat;
+      if (smp > 0.98) smp = 0.98; if (smp < -0.98) smp = -0.98;
+      v.setInt16(44 + i * 2, (smp * 32767) | 0, true);
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  /* =====================================================================
+     7. AUDIO CACHE, PLAYER & MOBILE PHONE DOWNLOAD ENGINE
+     ===================================================================== */
+  const audioBlobCache = new Map();
+  const audioUrlCache = new Map();
+  const audioEl = document.getElementById('audio-el');
+  let currentSongId = null;
+  let isLooping = false;
+
+  async function resolveSongBlob(song) {
+    if (!song) return null;
+    if (audioBlobCache.has(song.id)) return audioBlobCache.get(song.id);
+    if (song.audioMediaId) {
+      const rec = await getMedia(song.audioMediaId);
+      if (rec && rec.blob) {
+        audioBlobCache.set(song.id, rec.blob);
+        return rec.blob;
+      }
+    }
+    if (song.audioUrl) {
+      try {
+        const res = await fetch(song.audioUrl);
+        if (res.ok) {
+          const blob = await res.blob();
+          audioBlobCache.set(song.id, blob);
+          return blob;
+        }
+      } catch(e) {}
+      if (song.cloudSynced) return null;
+    }
+    if (song.cloudSynced) return null;
+    const synth = buildSynthWavBlob(song.bpm || 132);
+    audioBlobCache.set(song.id, synth);
+    return synth;
+  }
+
+  window.warmSong = function(id) {
+    const s = db.songs.find(x => x.id === id);
+    if (s && !audioBlobCache.has(id)) resolveSongBlob(s);
+  };
+
+  function recordDownload(song) {
+    song.downloads = (Number(song.downloads) || 0) + 1;
+    db.download_logs.unshift({
+      id: uid('dl'), songId: song.id, title: song.title,
+      remixerName: song.remixerName, sizeBytes: song.sizeBytes || 0, at: Date.now()
+    });
+    if (db.download_logs.length > 200) db.download_logs.length = 200;
+    saveDB();
+    updateLiveDownloadBadges(song.id, song.downloads);
+  }
+
+  function updateLiveDownloadBadges(songId, count) {
+    document.querySelectorAll('[data-dl-song="' + songId + '"]').forEach(el => {
+      el.textContent = count + ' DL';
+    });
+    const totEl = document.getElementById('stat-total-dl');
+    if (totEl) totEl.textContent = getPublicSongs().reduce((a, x) => a + (x.downloads || 0), 0);
+  }
+
+  function triggerBlobDownload(blob, filename) {
+    const forceBlob = new Blob([blob], { type: 'application/octet-stream' });
+    const url = URL.createObjectURL(forceBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch(e) {} }, 180000);
+    return url;
+  }
+
+  function getDownloadFilename(song, blob) {
+    let ext = 'mp3';
+    if (song.audioFileName && song.audioFileName.includes('.')) ext = song.audioFileName.split('.').pop().toLowerCase();
+    else if (blob && blob.type && blob.type.includes('wav')) ext = 'wav';
+    else if (blob && blob.type && blob.type.includes('ogg')) ext = 'ogg';
+    else if (blob && blob.type && blob.type.includes('mp4')) ext = 'm4a';
+    else if (song.audioExt) ext = song.audioExt;
+    return safeFile(song.title) + ' - ' + safeFile(db.site_settings.brandName) + '.' + ext;
+  }
+
+  window.downloadSongNow = async function(id) {
+    const song = db.songs.find(x => x.id === id);
+    if (!song) return;
+    let blob = audioBlobCache.get(id);
+    if (!blob && !song.audioMediaId && !song.audioUrl) {
+      blob = buildSynthWavBlob(song.bpm || 132);
+      audioBlobCache.set(id, blob);
+    }
+    if (!blob) {
+      toast('Preparing "' + song.title + '" for download...', 'warn');
+      blob = await resolveSongBlob(song);
+    }
+    if (!blob) { toast('Could not fetch this cloud audio file. Check your connection and try again.', 'err'); return; }
+    const fname = getDownloadFilename(song, blob);
+    const url = triggerBlobDownload(blob, fname);
+    recordDownload(song);
+    toast(
+      '<strong>✓ Downloaded!</strong> ' + esc(fname) +
+      '<div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
+      '<a href="' + url + '" download="' + esc(fname) + '">Tap Here to Save Again</a>' +
+      '<button class="btn btn-sm btn-cyan" onclick="openDlHelper(\'' + esc(id) + '\')">📲 Phone Helper</button></div>',
+      'ok', 9000
+    );
+  };
+
+  window.openDlHelper = async function(id) {
+    const song = db.songs.find(x => x.id === id);
+    if (!song) return;
+    const blob = await resolveSongBlob(song);
+    if (!blob) { toast('Could not fetch this cloud audio file. Check your connection and try again.', 'err'); return; }
+    const fname = getDownloadFilename(song, blob);
+    const inSandbox = (() => { try { return window.self !== window.top; } catch(e) { return true; } })();
+    const canShare = !!(navigator.share && navigator.canShare);
+    openModal('📲 Phone Download Helper',
+      '<p style="color:var(--mut);font-size:.86rem;margin-top:0;">Save <strong>' + esc(song.title) + '</strong> (' + esc(fmtBytes(blob.size)) + ') directly to your phone Downloads / Files app.</p>' +
+      (inSandbox ? '<div style="padding:10px;border-radius:10px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);font-size:.8rem;margin-bottom:12px;">⚠ Preview iframe detected — some mobile previewers block direct file saves. Open this <code>index.html</code> directly in Chrome / Safari or use <b>Save via Share Sheet</b> below.</div>' : '') +
+      '<div style="display:flex;flex-direction:column;gap:10px;">' +
+      '<button class="btn btn-pri" id="hlp-force">⬇ Force Download (Direct to Phone)</button>' +
+      '<button class="btn btn-cyan" id="hlp-share">' + (canShare ? '📲 Save to Phone / Share Sheet' : '📲 Share Sheet (Not supported in this browser)') + '</button>' +
+      '<button class="btn btn-ok" id="hlp-data">💾 Alternate Save (Data-URI ≤ 12 MB)</button>' +
+      '</div>'
+    );
+    document.getElementById('hlp-force').onclick = () => { triggerBlobDownload(blob, fname); recordDownload(song); toast('Direct download triggered!', 'ok'); };
+    document.getElementById('hlp-share').onclick = async () => {
+      try {
+        const file = new File([blob], fname, { type: blob.type || 'audio/mpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: song.title, text: db.site_settings.brandName });
+          recordDownload(song);
+          toast('Shared / Saved to Phone!', 'ok');
+        } else {
+          toast('Browser does not support file sharing — tap Force Download instead.', 'warn');
+        }
+      } catch(e) { toast('Share cancelled or unavailable.', 'warn'); }
+    };
+    document.getElementById('hlp-data').onclick = () => {
+      if (blob.size > 12 * 1024 * 1024) { toast('File larger than 12 MB — use Force Download.', 'warn'); return; }
+      const r = new FileReader();
+      r.onload = () => {
+        const a = document.createElement('a');
+        a.href = r.result; a.download = fname;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        recordDownload(song);
+        toast('Data-URI download triggered!', 'ok');
+      };
+      r.readAsDataURL(blob);
+    };
+  };
+
+  window.saveCurrentSong = function() {
+    if (currentSongId) window.downloadSongNow(currentSongId);
+  };
+  window.openCurrentSongSaveHelper = function() {
+    if (currentSongId) window.openDlHelper(currentSongId);
+  };
+
+  window.playSong = async function(id) {
+    const song = db.songs.find(x => x.id === id);
+    if (!song) return;
+    currentSongId = id;
+    if (song.cloudSynced && song.audioUrl && !audioBlobCache.has(id)) {
+      audioEl.src = song.audioUrl;
+    } else {
+      const blob = await resolveSongBlob(song);
+      if (!blob) { currentSongId = null; toast('Could not load cloud audio. Check your connection and try again.', 'err'); syncPlayerUI(); return; }
+      if (audioUrlCache.has(id)) audioEl.src = audioUrlCache.get(id);
+      else {
+        const u = URL.createObjectURL(blob);
+        audioUrlCache.set(id, u);
+        audioEl.src = u;
+      }
+    }
+    try { await audioEl.play(); } catch(e) { toast('Tap Play again to start audio.', 'warn'); }
+    syncPlayerUI();
+    renderMainTracksIfHome();
+  };
+  window.togglePlay = function() {
+    if (!currentSongId) {
+      const pub = getPublicSongs();
+      if (pub.length) playSong(pub[0].id);
+      return;
+    }
+    if (audioEl.paused) audioEl.play().catch(()=>{});
+    else audioEl.pause();
+    syncPlayerUI();
+  };
+  window.playNext = function() {
+    const list = getPublicSongs().sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    if (!list.length) return;
+    const idx = list.findIndex(x => x.id === currentSongId);
+    playSong(list[(idx + 1) % list.length].id);
+  };
+  window.playPrev = function() {
+    const list = getPublicSongs().sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    if (!list.length) return;
+    const idx = list.findIndex(x => x.id === currentSongId);
+    playSong(list[(idx - 1 + list.length) % list.length].id);
+  };
+  window.toggleLoop = function() {
+    isLooping = !isLooping; audioEl.loop = isLooping;
+    document.getElementById('mp-loop-btn').classList.toggle('btn-pri', isLooping);
+  };
+  window.seekAudio = function(val) {
+    if (audioEl.duration) audioEl.currentTime = (Number(val) / 100) * audioEl.duration;
+  };
+  audioEl.addEventListener('timeupdate', () => {
+    const cur = audioEl.currentTime || 0, dur = audioEl.duration || 0;
+    document.getElementById('mp-cur').textContent = fmtTime(cur);
+    document.getElementById('mp-dur').textContent = fmtTime(dur);
+    if (dur) document.getElementById('mp-range').value = Math.min(100, (cur / dur) * 100);
+  });
+  audioEl.addEventListener('ended', () => { if (!isLooping) playNext(); });
+  audioEl.addEventListener('play', syncPlayerUI);
+  audioEl.addEventListener('pause', syncPlayerUI);
+
+  function syncPlayerUI() {
+    const mp = document.getElementById('mini-player');
+    const song = db.songs.find(x => x.id === currentSongId);
+    if (!song) { mp.classList.remove('show'); return; }
+    mp.classList.add('show');
+    document.getElementById('mp-art').innerHTML = '<img src="' + esc(getSongThumb(song)) + '" alt="">';
+    document.getElementById('mp-title').textContent = song.title;
+    document.getElementById('mp-meta').textContent = song.remixerName + ' · ' + fmtBytes(song.sizeBytes) + ' · ' + (song.downloads||0) + ' DL';
+    const pauseSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+    const playSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const ic = audioEl.paused ? playSvg : pauseSvg;
+    document.getElementById('mp-play-btn').innerHTML = ic;
+    document.getElementById('mp-play-mob').innerHTML = ic;
+    // TV Mode sync
+    document.getElementById('tv-art').innerHTML = '<img src="' + esc(getSongThumb(song)) + '" alt="">';
+    document.getElementById('tv-art').classList.toggle('cover', song.thumbFit === 'cover');
+    document.getElementById('tv-cat').textContent = (song.category || 'EDM REMIX').toUpperCase();
+    document.getElementById('tv-title').textContent = song.title;
+    document.getElementById('tv-meta').innerHTML =
+      '<span class="mchip mchip-rem">🎧 ' + esc(song.remixerName) + '</span>' +
+      '<span class="mchip mchip-size">💾 ' + esc(fmtBytes(song.sizeBytes)) + '</span>' +
+      '<span class="mchip mchip-dl" data-dl-song="' + esc(song.id) + '">' + (song.downloads||0) + ' DL</span>';
+    document.getElementById('tv-eq').classList.toggle('run', !audioEl.paused);
+  }
+  window.openTvMode = function() {
+    document.getElementById('tv-mode').classList.add('is-open');
+    syncPlayerUI();
+  };
+  window.closeTvMode = function() { document.getElementById('tv-mode').classList.remove('is-open'); };
+
+  /* Keyboard / Smart TV Remote Support */
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'Escape') { closeModal(); closeTvMode(); }
+    if (e.key === 'f' || e.key === 'F') openTvMode();
+    if (e.key === ' ' && document.getElementById('tv-mode').classList.contains('is-open')) { e.preventDefault(); togglePlay(); }
+  });
+
+  /* =====================================================================
+     8. UI STATE, ROUTING & HELPERS
+     ===================================================================== */
+  let state = {
+    page: 'home',         // home | favorites | history | upload | admin | remixer-auth
+    admTab: 'dash',       // dash | songs | remixers | cats | reqs | db | settings
+    catFilter: 'All',
+    sort: 'latest',
+    viewMode: 'list',
+    search: '',
+    remFilter: 'all',
+    folderOwner: null,    // null = grid of folders, string = opened folder key
+    folderCat: 'All',
+    folderSearch: '',
+    selectedSongs: {},
+    dbCol: 'songs',
+    remAuthMode: 'signup', // signup | signin
+    adminForgot: false
+  };
+
+  function toast(html, type, ms) {
+    const box = document.getElementById('toasts');
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || '');
+    el.innerHTML = html;
+    box.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, ms || 4200);
+  }
+  function openModal(title, bodyHtml) {
+    document.getElementById('modal-box').innerHTML =
+      '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>' + bodyHtml;
+    document.getElementById('modal-bg').classList.add('is-open');
+  }
+  window.closeModal = function() { document.getElementById('modal-bg').classList.remove('is-open'); };
+
+  window.goPage = function(p) {
+    if (p === 'upload' && !canUpload()) {
+      state.page = 'home';
+      renderAll();
+      setTimeout(() => jumpToSection('add-remixer-sec'), 60);
+      toast('Upload Song is locked! Sign up via Add Remixer, get Admin approval, and sign in to unlock.', 'warn');
+      return;
+    }
+    state.page = p;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.jumpToSection = function(id) {
+    if (state.page !== 'home') { state.page = 'home'; renderAll(); }
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
+  window.onGlobalSearch = function(val) {
+    state.search = val;
+    if (state.page !== 'home') { state.page = 'home'; renderAll(); }
+    else renderMainTracksIfHome();
+  };
+  window.openRemixerFolder = function(key) {
+    state.folderOwner = key;
+    state.folderCat = 'All';
+    state.folderSearch = '';
+    if (state.page !== 'home') { state.page = 'home'; renderAll(); }
+    else renderFoldersSection();
+    setTimeout(() => {
+      const el = document.getElementById('remixer-folders-sec');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
+
+  function toggleFav(id) {
+    const i = db.user_favorites.indexOf(id);
+    if (i >= 0) { db.user_favorites.splice(i, 1); toast('Removed from Favorites'); }
+    else { db.user_favorites.unshift(id); toast('Added to Favorites ❤️', 'ok'); }
+    saveDB(); renderAll();
+  }
+  window.toggleFav = toggleFav;
+
+  function applyTheme() {
+    document.body.setAttribute('data-theme', db.site_settings.theme || 'red');
+    document.getElementById('hdr-brand').textContent = db.site_settings.brandName;
+    document.getElementById('ftr-brand').textContent = db.site_settings.brandName;
+    document.getElementById('hdr-sub').textContent = db.site_settings.tagline;
+    updateScreenBadge();
+  }
+  function updateScreenBadge() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const p = w < 640 ? 'Mobile' : (w < 1024 ? 'Tablet' : (w < 1600 ? 'Laptop' : 'Smart TV'));
+    const el = document.getElementById('screen-badge');
+    if (el) el.textContent = p + ' · ' + w + '×' + h;
+  }
+  window.addEventListener('resize', updateScreenBadge);
+
+  /* =====================================================================
+     9. RENDER NAVIGATION
+     ===================================================================== */
+  function renderNav() {
+    const pending = getPendingRemixers().length;
+    const unlocked = canUpload();
+    const admLabel = cloudMode
+      ? (isAdminLoggedIn() ? 'Cloud Admin <span class="badge badge-ok">Owner</span>' : 'Cloud Admin')
+      : (!db.admin_auth.isClaimed
+      ? 'Admin <span class="badge badge-amber">Setup</span>'
+      : (pending > 0 ? 'Admin <span class="badge badge-amber badge-pulse">' + pending + '</span>' : (isAdminLoggedIn() ? 'Admin <span class="badge badge-ok">Owner</span>' : 'Admin')));
+
+    const dnav = document.getElementById('desk-nav');
+    dnav.innerHTML =
+      '<button class="nav-btn ' + (state.page==='home'?'act':'') + '" onclick="goPage(\'home\')">Home</button>' +
+      '<button class="nav-btn" onclick="jumpToSection(\'remixer-folders-sec\')">Folders</button>' +
+      '<button class="nav-btn ' + (state.page==='favorites'?'act':'') + '" onclick="goPage(\'favorites\')">Favorites</button>' +
+      '<button class="nav-btn ' + (state.page==='history'?'act':'') + '" onclick="goPage(\'history\')">History</button>' +
+      '<button class="nav-btn" onclick="jumpToSection(\'add-remixer-sec\')">Add Remixer</button>' +
+      (unlocked ? '<button class="nav-btn ' + (state.page==='upload'?'act':'') + '" onclick="goPage(\'upload\')">⬆ Upload Song</button>' : '') +
+      '<button class="nav-btn adm-pill ' + (state.page==='admin'?'act':'') + '" onclick="goPage(\'admin\')">' + admLabel + '</button>' +
+      '<button class="nav-btn" onclick="openTvMode()" title="TV Mode">TV</button>';
+
+    const mnav = document.getElementById('mob-nav');
+    const ic = {
+      home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+      fav: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      fld: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+      add: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+      up: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      adm: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+    };
+    mnav.innerHTML =
+      '<button class="mnav-btn ' + (state.page==='home'?'act':'') + '" onclick="goPage(\'home\')">' + ic.home + '<span>Home</span></button>' +
+      '<button class="mnav-btn ' + (state.page==='favorites'?'act':'') + '" onclick="goPage(\'favorites\')">' + ic.fav + '<span>Favs</span></button>' +
+      '<button class="mnav-btn" onclick="jumpToSection(\'remixer-folders-sec\')">' + ic.fld + '<span>Folders</span></button>' +
+      '<button class="mnav-btn" onclick="jumpToSection(\'add-remixer-sec\')">' + ic.add + '<span>Remixer</span></button>' +
+      (unlocked ? '<button class="mnav-btn ' + (state.page==='upload'?'act':'') + '" onclick="goPage(\'upload\')">' + ic.up + '<span>Upload</span></button>' : '') +
+      '<button class="mnav-btn ' + (state.page==='admin'?'act':'') + '" onclick="goPage(\'admin\')">' + ic.adm + '<span>Admin</span>' +
+      (pending > 0 ? '<span class="badge badge-amber mbadge badge-pulse">' + pending + '</span>' : '') + '</button>';
+  }
+
+  /* =====================================================================
+     10. MAIN PAGE (USER PANEL + FOLDERS + ADD REMIXER PORTAL)
+     ===================================================================== */
+  function renderSongItem(s, asCard) {
+    const playing = currentSongId === s.id;
+    const isFav = db.user_favorites.includes(s.id);
+    const thumb = esc(getSongThumb(s));
+    const fitCls = s.thumbFit === 'cover' ? 'cover' : 'contain';
+    const rKey = s.ownerType === 'admin' ? '__admin__' : (s.remixerId || s.remixerName);
+    const meta =
+      '<span class="mchip mchip-rem" onclick="event.stopPropagation();openRemixerFolder(' + jsArg(rKey) + ')" title="Open folder">🎧 ' + esc(s.remixerName) + '</span>' +
+      '<span class="mchip mchip-size">💾 ' + esc(fmtBytes(s.sizeBytes)) + '</span>' +
+      '<span class="mchip mchip-dl" data-dl-song="' + esc(s.id) + '">' + (s.downloads || 0) + ' DL</span>' +
+      '<span class="mchip mchip-cat">' + esc(s.category || 'EDM') + '</span>';
+
+    if (asCard) {
+      return '<article class="scard ' + (playing?'playing':'') + '">' +
+        '<div class="scard-art ' + fitCls + '" onclick="playSong(\'' + esc(s.id) + '\')">' +
+          '<img src="' + thumb + '" alt="' + esc(s.title) + '">' +
+        '<span class="badge badge-cyan scard-badge">' + esc(s.category||'EDM') + '</span></div>' +
+        '<div class="scard-body">' +
+        '<h4 class="scard-title" onclick="playSong(\'' + esc(s.id) + '\')">' + esc(s.title) + '</h4>' +
+        '<div class="smeta">' + meta + '</div>' +
+        '<div class="scard-acts">' +
+        '<button class="btn btn-pri btn-sm" style="flex:1;" onclick="playSong(\'' + esc(s.id) + '\')">' + (playing && !audioEl.paused ? '⏸' : '▶ Play') + '</button>' +
+        '<button class="btn btn-ok btn-sm" onpointerenter="warmSong(\'' + esc(s.id) + '\')" onclick="downloadSongNow(\'' + esc(s.id) + '\')">⬇</button>' +
+        '<button class="btn btn-cyan btn-sm" onclick="openDlHelper(\'' + esc(s.id) + '\')" title="Phone Save">📲</button>' +
+        '<button class="btn btn-sm" onclick="toggleFav(\'' + esc(s.id) + '\')">' + (isFav?'❤️':'🤍') + '</button>' +
+        '</div></div></article>';
+    }
+    return '<article class="srow ' + (playing?'playing':'') + '">' +
+      '<div class="sthumb" onclick="playSong(\'' + esc(s.id) + '\')"><img src="' + thumb + '" class="' + fitCls + '" alt=""></div>' +
+      '<div class="sinfo">' +
+      '<h4 class="stitle" onclick="playSong(\'' + esc(s.id) + '\')">' + esc(s.title) + '</h4>' +
+      '<div class="smeta">' + meta + (s.bpm ? '<span class="mchip">' + esc(s.bpm) + ' BPM</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="sacts">' +
+      '<button class="btn btn-pri btn-sm" onclick="playSong(\'' + esc(s.id) + '\')">' + (playing && !audioEl.paused ? '⏸ Pause' : '▶ Play') + '</button>' +
+      '<button class="btn btn-ok btn-sm" onpointerenter="warmSong(\'' + esc(s.id) + '\')" ontouchstart="warmSong(\'' + esc(s.id) + '\')" onclick="downloadSongNow(\'' + esc(s.id) + '\')">⬇ Download</button>' +
+      '<button class="btn btn-cyan btn-sm" onclick="openDlHelper(\'' + esc(s.id) + '\')" title="Phone Download Helper">📲</button>' +
+      '<button class="btn btn-sm" onclick="toggleFav(\'' + esc(s.id) + '\')">' + (isFav?'❤️':'🤍') + '</button>' +
+      '</div></article>';
+  }
+
+  function getFilteredPublicSongs() {
+    let list = getPublicSongs();
+    if (state.catFilter !== 'All') list = list.filter(s => s.category === state.catFilter);
+    if (state.search.trim()) {
+      const q = state.search.toLowerCase();
+      list = list.filter(s => (s.title+' '+s.remixerName+' '+s.category).toLowerCase().includes(q));
+    }
+    if (state.sort === 'latest') list.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    else if (state.sort === 'dl') list.sort((a,b) => (b.downloads||0) - (a.downloads||0));
+    else if (state.sort === 'size') list.sort((a,b) => (b.sizeBytes||0) - (a.sizeBytes||0));
+    else if (state.sort === 'title') list.sort((a,b) => String(a.title).localeCompare(String(b.title)));
+    return list;
+  }
+
+  function renderMainTracksIfHome() {
+    const el = document.getElementById('home-tracks-wrap');
+    if (!el) return;
+    const list = getFilteredPublicSongs();
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-box"><p style="margin:0 0 8px;font-weight:800;color:var(--txt);">No songs published yet</p><p style="margin:0;font-size:.86rem;">Zero default tracks — only newly uploaded Admin or Approved Remixer songs appear here.</p></div>';
+      return;
+    }
+    if (state.viewMode === 'grid') {
+      el.innerHTML = '<div class="song-grid">' + list.map(s => renderSongItem(s, true)).join('') + '</div>';
+    } else {
+      el.innerHTML = '<div class="song-list">' + list.map(s => renderSongItem(s, false)).join('') + '</div>';
+    }
+  }
+
+  function renderFoldersSection() {
+    const sec = document.getElementById('remixer-folders-sec');
+    if (!sec) return;
+    const pub = getPublicSongs();
+    const map = new Map();
+
+    // Ensure every approved remixer gets a folder
+    db.remixers.filter(r => r.status === 'approved').forEach(r => {
+      map.set(r.id, { key: r.id, name: r.djName, type: 'remixer', songs: [], dl: 0, size: 0, cats: new Set() });
+    });
+    pub.forEach(s => {
+      const k = s.ownerType === 'admin' ? '__admin__' : (s.remixerId || s.remixerName);
+      if (!map.has(k)) map.set(k, { key: k, name: s.remixerName || db.site_settings.brandName, type: s.ownerType || 'admin', songs: [], dl: 0, size: 0, cats: new Set() });
+      const f = map.get(k);
+      f.songs.push(s);
+      f.dl += (s.downloads || 0);
+      f.size += (s.sizeBytes || 0);
+      if (s.category) f.cats.add(s.category);
+    });
+
+    const folders = Array.from(map.values());
+    if (state.folderOwner && map.has(state.folderOwner)) {
+      const f = map.get(state.folderOwner);
+      const cats = ['All', ...Array.from(f.cats)];
+      let fsongs = f.songs.slice().sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+      if (state.folderCat !== 'All') fsongs = fsongs.filter(s => s.category === state.folderCat);
+      if (state.folderSearch.trim()) {
+        const q = state.folderSearch.toLowerCase();
+        fsongs = fsongs.filter(s => (s.title+' '+s.category).toLowerCase().includes(q));
+      }
+      sec.innerHTML =
+        '<div class="sec-head" style="margin-top:0;">' +
+        '<h2 class="sec-title">📁 ' + esc(f.name) + ' <span class="badge badge-cyan">' + f.songs.length + ' Songs</span></h2>' +
+        '<button class="btn btn-sm" onclick="state.folderOwner=null;renderFoldersSection();">← All Remixer Folders</button></div>' +
+        '<div style="font-size:.78rem;color:var(--mut);margin-bottom:8px;">All Folders / <strong>' + esc(f.name) + '</strong> / ' + esc(state.folderCat) + '</div>' +
+        '<div class="rf-subtabs">' + cats.map(c => '<button class="rf-subbtn ' + (state.folderCat===c?'act':'') + '" onclick="state.folderCat=' + jsArg(c) + ';renderFoldersSection();">' + esc(c) + '</button>').join('') + '</div>' +
+        '<input class="txt-in" id="rf-search-in" style="max-width:340px;margin-bottom:12px;" placeholder="Search inside folder..." value="' + esc(state.folderSearch) + '" oninput="state.folderSearch=this.value;renderFolderSongsOnly();">' +
+        '<div id="rf-songs-only">' + (fsongs.length ? '<div class="song-list">' + fsongs.map(s => renderSongItem(s, false)).join('') + '</div>' : '<div class="empty-box">No songs in this folder yet.</div>');
+      return;
+    }
+
+    sec.innerHTML =
+      '<div class="sec-head" style="margin-top:0;">' +
+      '<h2 class="sec-title">📁 Remixer Folders <span class="badge badge-cyan">' + folders.length + '</span></h2>' +
+      '<span style="font-size:.78rem;color:var(--mut);">Open any Remixer folder to browse their tracks by category</span></div>' +
+      (folders.length ? '<div class="rf-grid">' + folders.map(f =>
+        '<div class="rf-card" tabindex="0" onclick="openRemixerFolder(' + jsArg(f.key) + ')">' +
+        '<div style="display:flex;align-items:center;gap:10px;"><div class="rf-ico">📁</div>' +
+        '<div><div class="rf-name">' + esc(f.name) + '</div><div style="font-size:.72rem;color:var(--mut);">' + (f.type==='admin'?'Owner Admin':'Approved Remixer') + '</div></div></div>' +
+        '<div class="rf-chips">' +
+        '<span class="mchip mchip-cat">' + f.songs.length + ' Songs</span>' +
+        '<span class="mchip mchip-size">' + esc(fmtBytes(f.size)) + '</span>' +
+        '<span class="mchip mchip-dl">' + f.dl + ' DL</span>' +
+        '</div>' +
+        (f.cats.size ? '<div class="rf-chips">' + Array.from(f.cats).map(c => '<span class="pill" style="font-size:.68rem;">' + esc(c) + '</span>').join('') + '</div>' : '<div style="font-size:.72rem;color:var(--mut);">Empty folder — waiting for uploads</div>') +
+        '</div>'
+      ).join('') + '</div>' : '<div class="empty-box">No Remixer folders yet. Sign up via <b>Add Remixer</b> below — once approved by Owner Admin, your folder appears here automatically!</div>');
+  }
+
+  function renderFolderSongsOnly() {
+    const el = document.getElementById('rf-songs-only');
+    if (!el || !state.folderOwner) return;
+    const pub = getPublicSongs();
+    let fsongs = pub.filter(s => (s.ownerType === 'admin' ? '__admin__' : (s.remixerId || s.remixerName)) === state.folderOwner);
+    fsongs.sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    if (state.folderCat !== 'All') fsongs = fsongs.filter(s => s.category === state.folderCat);
+    if (state.folderSearch.trim()) {
+      const q = state.folderSearch.toLowerCase();
+      fsongs = fsongs.filter(s => (s.title+' '+s.category).toLowerCase().includes(q));
+    }
+    el.innerHTML = fsongs.length ? '<div class="song-list">' + fsongs.map(s => renderSongItem(s, false)).join('') + '</div>' : '<div class="empty-box">No songs match your search.</div>';
+  }
+  window.renderFolderSongsOnly = renderFolderSongsOnly;
+
+  function renderAddRemixerPortal() {
+    const sec = document.getElementById('add-remixer-sec');
+    if (!sec) return;
+    if (cloudMode) {
+      sec.innerHTML = '<div><h2 class="sec-title" style="margin:0;">🎧 Add Remixer Portal</h2>' +
+        '<p style="color:var(--mut);font-size:.86rem;">Remixer accounts and approvals are local-only and cannot publish to Supabase. Cloud uploads require signing in through Admin Panel with an allowlisted Supabase Auth account.</p>' +
+        '<button class="btn btn-pri" onclick="goPage(\'admin\')">🛡 Cloud Admin Sign In</button></div>';
+      return;
+    }
+    const rem = getLoggedRemixer();
+    const adm = isAdminLoggedIn();
+    const s1 = (rem || adm) ? 'done' : 'cur';
+    const s2 = (adm || (rem && rem.status === 'approved')) ? 'done' : (rem && rem.status === 'pending' ? 'cur' : '');
+    const s3 = (adm || (rem && rem.status === 'approved')) ? 'done' : '';
+
+    let actionArea = '';
+    if (adm) {
+      actionArea = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+        '<span class="badge badge-ok">✓ Owner Admin Active</span>' +
+        '<button class="btn btn-pri" onclick="goPage(\'upload\')">⬆ Open Upload Studio</button>' +
+        '<button class="btn btn-warn" onclick="state.admTab=\'remixers\';goPage(\'admin\')">Manage Remixers &amp; Approvals (' + getPendingRemixers().length + ' Pending)</button></div>';
+    } else if (rem && rem.status === 'approved') {
+      actionArea = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+        '<span class="badge badge-ok">✓ Approved Remixer: ' + esc(rem.djName) + '</span>' +
+        '<button class="btn btn-pri" onclick="goPage(\'upload\')">⬆ Open Upload Studio</button>' +
+        '<button class="btn btn-sm" onclick="logoutSession()">Sign Out</button></div>';
+    } else if (rem && rem.status === 'pending') {
+      actionArea = '<div style="padding:12px;border-radius:10px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);margin-bottom:10px;">' +
+        '<strong>⏳ Waiting for Admin Approval</strong> — Hi <b>' + esc(rem.djName) + '</b>, your account is registered. Upload Song will unlock automatically once Owner Admin clicks <b>✓ Accept</b>.</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        '<button class="btn btn-cyan" onclick="checkApprovalStatus()">↻ Check Approval Status</button>' +
+        '<button class="btn" onclick="logoutSession()">Sign Out</button></div>';
+    } else if (rem && (rem.status === 'rejected' || rem.status === 'blocked')) {
+      actionArea = '<div style="padding:12px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);margin-bottom:10px;">' +
+        '<strong>✕ Account ' + esc(rem.status.toUpperCase()) + '</strong>' + (rem.rejectReason ? ' — Reason: ' + esc(rem.rejectReason) : '') + '</div>' +
+        '<button class="btn" onclick="logoutSession()">Sign Out</button>';
+    } else {
+      actionArea = '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        '<button class="btn btn-pri" onclick="state.remAuthMode=\'signup\';goPage(\'remixer-auth\')">🎧 Add Remixer (Sign Up)</button>' +
+        '<button class="btn btn-cyan" onclick="state.remAuthMode=\'signin\';goPage(\'remixer-auth\')">🔑 Remixer Sign In</button></div>';
+    }
+
+    sec.innerHTML =
+      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">' +
+      '<div><h2 class="sec-title" style="margin:0;">🎧 Add Remixer Portal</h2>' +
+      '<p style="color:var(--mut);font-size:.86rem;margin:4px 0 0;">Join as a DJ Remixer! Upload Song opens strictly after Admin Approval.</p></div></div>' +
+      '<div class="ar-steps">' +
+      '<div class="ar-step ' + s1 + '"><span class="ar-num">1</span><span>Add Remixer (Sign Up)</span></div>' +
+      '<div class="ar-step ' + s2 + '"><span class="ar-num">2</span><span>Admin Approval (✓ Accept)</span></div>' +
+      '<div class="ar-step ' + s3 + '"><span class="ar-num">3</span><span>Sign In → Upload Opens!</span></div>' +
+      '</div>' + actionArea;
+  }
+
+  window.checkApprovalStatus = function() {
+    db = loadDB(); window.db = db;
+    const r = getLoggedRemixer();
+    if (!r) { saveSession(null); renderAll(); return; }
+    if (r.status === 'approved') toast('🎉 Congratulations! Admin approved your account. Upload Studio is unlocked!', 'ok');
+    else toast('Current status: ' + r.status.toUpperCase(), 'warn');
+    renderAll();
+  };
+  window.logoutSession = function() {
+    if (cloudMode && supabaseClient) {
+      cloudUser = null; cloudAdmin = null; cloudReady = true;
+      supabaseClient.auth.signOut().catch(error => toast('Cloud sign out failed: ' + esc(error.message || error), 'err'));
+    }
+    saveSession(null);
+    if (state.page === 'upload') state.page = 'home';
+    toast('Signed out.');
+    renderAll();
+  };
+
+  function renderHome() {
+    const pub = getPublicSongs().sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    const latest = pub[0] || null;
+    const totalDl = pub.reduce((a, x) => a + (x.downloads || 0), 0);
+    const apprRem = db.remixers.filter(r => r.status === 'approved').length;
+
+    const heroHtml = latest
+      ? '<section class="hero"><div class="hero-grid">' +
+        '<div class="hero-art ' + (latest.thumbFit==='cover'?'cover':'') + '"><img src="' + esc(getSongThumb(latest)) + '" alt=""></div>' +
+        '<div><div class="hero-tag">🔥 LATEST UPLOAD</div>' +
+        '<h1 class="hero-title">' + esc(latest.title) + '</h1>' +
+        '<div class="meta-row">' +
+        '<span class="mchip mchip-rem" onclick="openRemixerFolder(' + jsArg(latest.ownerType==='admin'?'__admin__':latest.remixerId) + ')">🎧 ' + esc(latest.remixerName) + '</span>' +
+        '<span class="mchip mchip-size">💾 ' + esc(fmtBytes(latest.sizeBytes)) + '</span>' +
+        '<span class="mchip mchip-dl" data-dl-song="' + esc(latest.id) + '">' + (latest.downloads||0) + ' DL</span>' +
+        '<span class="mchip mchip-cat">' + esc(latest.category) + '</span></div>' +
+        '<div class="hero-actions">' +
+        '<button class="btn btn-pri" onclick="playSong(\'' + esc(latest.id) + '\')">▶ Play Now</button>' +
+        '<button class="btn btn-ok" onpointerenter="warmSong(\'' + esc(latest.id) + '\')" onclick="downloadSongNow(\'' + esc(latest.id) + '\')">⬇ Download Now</button>' +
+        '<button class="btn btn-cyan" onclick="openDlHelper(\'' + esc(latest.id) + '\')">📲 Save to Phone</button>' +
+        '</div></div></div></section>'
+      : '<section class="hero"><div class="hero-empty">' +
+        '<div class="hero-tag">🎧 OFFICIAL DJ PORTAL</div>' +
+        '<h1>Welcome to ' + esc(db.site_settings.brandName) + '</h1>' +
+        '<p>Clean portal with zero default songs. Latest uploaded tracks show right here with Remixer Name, File Size, and live Total Downloads.</p>' +
+        '<div class="hero-actions">' +
+        (canUpload() ? '<button class="btn btn-pri" onclick="goPage(\'upload\')">⬆ Upload First Song</button>' : '') +
+        '<button class="btn btn-cyan" onclick="jumpToSection(\'add-remixer-sec\')">🎧 Add Remixer</button>' +
+        '<button class="btn" onclick="goPage(\'admin\')">🛡 Admin Panel</button>' +
+        '</div></div></section>';
+
+    const cats = ['All', ...db.categories.map(c => c.name)];
+    return (
+      '<div class="db-strip">' +
+      '<div><span class="pill"><span class="dot ' + (LS.ok?'':'warn') + '"></span>' + (cloudMode ? (cloudReady ? 'Supabase Cloud Sync Enabled' : 'Connecting to Supabase…') : (LS.ok ? 'Local DB &amp; Media Vault Ready' : 'Memory Fallback Mode')) + '</span></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      (isAdminLoggedIn() ? '<span class="badge badge-ok">Owner Admin Signed In</span>' : '') +
+      (getLoggedRemixer() ? '<span class="badge badge-cyan">Remixer: ' + esc(getLoggedRemixer().djName) + ' (' + esc(getLoggedRemixer().status) + ')</span>' : '') +
+      '</div></div>' +
+      '<div class="qstats">' +
+      '<div class="qstat"><span class="qstat-val">' + pub.length + '</span><span class="qstat-lbl">Live Songs</span></div>' +
+      '<div class="qstat"><span class="qstat-val" id="stat-total-dl">' + totalDl + '</span><span class="qstat-lbl">Total Downloads</span></div>' +
+      '<div class="qstat"><span class="qstat-val">' + apprRem + '</span><span class="qstat-lbl">Approved Remixers</span></div>' +
+      '<div class="qstat"><span class="qstat-val">' + db.categories.length + '</span><span class="qstat-lbl">Folders / Categories</span></div>' +
+      '</div>' +
+      heroHtml +
+      '<div class="sec-head"><h2 class="sec-title">🔥 Latest Uploads</h2></div>' +
+      '<div class="cat-strip">' + cats.map(c => '<button class="cat-pill ' + (state.catFilter===c?'act':'') + '" onclick="state.catFilter=' + jsArg(c) + ';renderAll();">' + esc(c) + '</button>').join('') + '</div>' +
+      '<div class="toolbar">' +
+      '<select class="select-in select-sm" onchange="state.sort=this.value;renderMainTracksIfHome();">' +
+      '<option value="latest" ' + (state.sort==='latest'?'selected':'') + '>Latest Uploaded First</option>' +
+      '<option value="dl" ' + (state.sort==='dl'?'selected':'') + '>Most Downloaded</option>' +
+      '<option value="size" ' + (state.sort==='size'?'selected':'') + '>Largest Size</option>' +
+      '<option value="title" ' + (state.sort==='title'?'selected':'') + '>Title A–Z</option></select>' +
+      '<div class="vtog"><button class="' + (state.viewMode==='list'?'act':'') + '" onclick="state.viewMode=\'list\';renderMainTracksIfHome();">List</button>' +
+      '<button class="' + (state.viewMode==='grid'?'act':'') + '" onclick="state.viewMode=\'grid\';renderMainTracksIfHome();">Grid</button></div></div>' +
+      '<div id="home-tracks-wrap"></div>' +
+      '<section class="req-box"><h3 style="margin:0 0 10px;">🎤 Request a DJ Remix Song</h3>' +
+      '<form onsubmit="submitSongRequest(event)" class="fgrid">' +
+      '<input class="txt-in" name="song" required placeholder="Song Name (e.g. Raja Ji Remix)">' +
+      '<input class="txt-in" name="by" required placeholder="Your Name / Mobile">' +
+      '<input class="txt-in" name="note" placeholder="Style note (e.g. Humming Bass / Trance)">' +
+      '<button class="btn btn-pri" type="submit">Send Request</button></form></section>' +
+      '<section class="rf-sec" id="remixer-folders-sec"></section>' +
+      '<section class="ar-sec" id="add-remixer-sec"></section>'
+    );
+  }
+
+  window.submitSongRequest = function(e) {
+    e.preventDefault();
+    const f = e.target;
+    db.song_requests.unshift({
+      id: uid('req'), song: f.song.value.trim(), by: f.by.value.trim(),
+      note: f.note.value.trim(), status: 'pending', at: Date.now()
+    });
+    addLog('Song request received: ' + f.song.value.trim());
+    saveDB(); f.reset();
+    toast('✓ Song request submitted! Check Admin Panel to manage.', 'ok');
+  };
+
+  /* Favorites & History Pages */
+  function renderFavorites() {
+    const pub = getPublicSongs().filter(s => db.user_favorites.includes(s.id));
+    return '<div class="sec-head"><h2 class="sec-title">❤️ Favorite Tracks (' + pub.length + ')</h2><button class="btn btn-sm" onclick="goPage(\'home\')">← Back</button></div>' +
+      (pub.length ? '<div class="song-list">' + pub.map(s => renderSongItem(s, false)).join('') + '</div>' : '<div class="empty-box">No favorite songs saved yet. Tap the heart icon on any track!</div>');
+  }
+  function renderHistory() {
+    const logs = db.download_logs;
+    return '<div class="sec-head"><h2 class="sec-title">⬇ Download History (' + logs.length + ')</h2>' +
+      '<div style="display:flex;gap:8px;"><button class="btn btn-sm btn-del" onclick="db.download_logs=[];saveDB();renderAll();">Clear History</button><button class="btn btn-sm" onclick="goPage(\'home\')">← Back</button></div></div>' +
+      (logs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Song</th><th>Remixer</th><th>Size</th><th>Time</th></tr></thead><tbody>' +
+      logs.map(l => '<tr><td><strong>' + esc(l.title) + '</strong></td><td>' + esc(l.remixerName) + '</td><td>' + esc(fmtBytes(l.sizeBytes)) + '</td><td>' + esc(fmtDate(l.at)) + '</td></tr>').join('') +
+      '</tbody></table></div>' : '<div class="empty-box">No downloads recorded yet.</div>');
+  }
+
+  /* =====================================================================
+     11. REMIXER SIGN UP & SIGN IN PAGE
+     ===================================================================== */
+  function renderRemixerAuth() {
+    const m = state.remAuthMode;
+    return '<div class="auth-wrap"><div class="card">' +
+      '<div style="display:flex;gap:8px;margin-bottom:16px;">' +
+      '<button class="btn ' + (m==='signup'?'btn-pri':'') + '" style="flex:1;" onclick="state.remAuthMode=\'signup\';renderAll();">Add Remixer (Sign Up)</button>' +
+      '<button class="btn ' + (m==='signin'?'btn-pri':'') + '" style="flex:1;" onclick="state.remAuthMode=\'signin\';renderAll();">Remixer Sign In</button></div>' +
+      (m === 'signup'
+        ? '<h2 style="margin:0 0 6px;">🎧 Register as DJ Remixer</h2>' +
+          '<p style="color:var(--mut);font-size:.82rem;margin:0 0 14px;">Your Gmail ID &amp; Mobile are saved in Admin Panel. After Admin clicks <b>✓ Accept</b>, Song Upload unlocks for you.</p>' +
+          '<form onsubmit="handleRemixerSignup(event)">' +
+          '<div class="fg"><label>DJ / Remixer Name *</label><input class="txt-in" name="djName" required placeholder="e.g. DJ Rahul Mix"></div>' +
+          '<div class="fg"><label>Gmail ID *</label><input class="txt-in" type="email" name="gmail" required placeholder="name@gmail.com"></div>' +
+          '<div class="fgrid"><div class="fg"><label>10-Digit Mobile *</label><input class="txt-in" name="mobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210"></div>' +
+          '<div class="fg"><label>City</label><input class="txt-in" name="city" placeholder="e.g. Ghaziabad"></div></div>' +
+          '<div class="fg"><label>Create Password (min 6 chars) *</label><div class="pw-row"><input class="txt-in" id="rs-pw" type="password" name="pw" minlength="6" required placeholder="Enter password"><button type="button" class="pw-eye" onclick="togPw(\'rs-pw\')">👁</button></div><small>Stored securely using salted SHA-256 hash.</small></div>' +
+          '<button class="btn btn-pri" style="width:100%;" type="submit">Submit for Admin Approval</button></form>'
+        : '<h2 style="margin:0 0 6px;">🔑 Remixer Sign In</h2>' +
+          '<p style="color:var(--mut);font-size:.82rem;margin:0 0 14px;">Login with your Gmail ID or 10-digit Mobile Number.</p>' +
+          '<form onsubmit="handleRemixerSignin(event)">' +
+          '<div class="fg"><label>Gmail ID or Mobile *</label><input class="txt-in" name="id" required placeholder="name@gmail.com or 9876543210"></div>' +
+          '<div class="fg"><label>Password *</label><div class="pw-row"><input class="txt-in" id="rl-pw" type="password" name="pw" required><button type="button" class="pw-eye" onclick="togPw(\'rl-pw\')">👁</button></div></div>' +
+          '<button class="btn btn-pri" style="width:100%;" type="submit">Sign In</button></form>'
+      ) +
+      '<div style="margin-top:12px;text-align:center;"><button class="btn btn-sm" onclick="goPage(\'home\')">← Back to Home</button></div></div></div>';
+  }
+  window.togPw = function(id) {
+    const el = document.getElementById(id);
+    if (el) el.type = el.type === 'password' ? 'text' : 'password';
+  };
+  window.handleRemixerSignup = function(e) {
+    e.preventDefault();
+    const f = e.target;
+    const gmail = f.gmail.value.trim().toLowerCase();
+    const mobile = f.mobile.value.trim();
+    if (db.remixers.some(r => r.gmail === gmail || r.mobile === mobile)) {
+      toast('Gmail or Mobile already registered! Try Sign In.', 'err'); return;
+    }
+    const salt = makeSalt();
+    const pw = f.pw.value;
+    const rem = {
+      id: uid('rem'),
+      djName: f.djName.value.trim(),
+      gmail, mobile,
+      city: f.city.value.trim(),
+      salt,
+      passwordHash: hashPw(pw, salt),
+      pwLen: pw.length,
+      status: 'pending',
+      rejectReason: '',
+      createdAt: Date.now()
+    };
+    db.remixers.unshift(rem);
+    addLog('New Remixer signed up (Pending approval): ' + rem.djName + ' (' + gmail + ')');
+    saveDB();
+    saveSession({ role: 'remixer', id: rem.id });
+    toast('✓ Registered! Waiting for Owner Admin approval.', 'ok');
+    goPage('home');
+    setTimeout(() => jumpToSection('add-remixer-sec'), 100);
+  };
+  window.handleRemixerSignin = function(e) {
+    e.preventDefault();
+    const idVal = e.target.id.value.trim().toLowerCase();
+    const pw = e.target.pw.value;
+    const rem = db.remixers.find(r => r.gmail === idVal || r.mobile === idVal);
+    if (!rem) { toast('Remixer account not found.', 'err'); return; }
+    if (hashPw(pw, rem.salt) !== rem.passwordHash) { toast('Wrong password.', 'err'); return; }
+    saveSession({ role: 'remixer', id: rem.id });
+    if (rem.status === 'approved') {
+      toast('Welcome back, ' + esc(rem.djName) + '! Upload Studio unlocked.', 'ok');
+      goPage('upload');
+    } else {
+      toast('Signed in — status is "' + rem.status.toUpperCase() + '". Waiting for Admin approval.', 'warn');
+      goPage('home');
+      setTimeout(() => jumpToSection('add-remixer-sec'), 100);
+    }
+  };
+
+  /* =====================================================================
+     12. UPLOAD SONG STUDIO (Strict Role Gate + File Upload + New Folder)
+     ===================================================================== */
+  let upState = { audioFile: null, audioDur: 0, thumbDataUrl: '', thumbFit: 'contain', thumbInfo: '', cat: 'Bhojpuri', title: '', bpm: 132 };
+
+  function renderUploadStudio() {
+    if (!canUpload()) return '<div class="empty-box">🔒 Upload Studio is locked.</div>';
+    const rem = getLoggedRemixer();
+    const ownerName = isAdminLoggedIn() ? (db.admin_auth.ownerName || db.site_settings.brandName) : rem.djName;
+    const mySongs = cloudMode ? db.songs.filter(song => song.cloudSynced) : (isAdminLoggedIn() ? db.songs : db.songs.filter(s => s.remixerId === rem.id));
+    const catOpts = db.categories.map(c => '<option value="' + esc(c.name) + '" ' + (upState.cat===c.name?'selected':'') + '>' + esc(c.icon+' '+c.name) + '</option>').join('');
+
+    return '<div class="sec-head"><h2 class="sec-title">⬆ Song Upload Studio <span class="badge badge-ok">' + (isAdminLoggedIn()?'Owner Admin':'Approved Remixer') + '</span></h2>' +
+      '<button class="btn btn-sm" onclick="goPage(\'home\')">← View Main Page</button></div>' +
+      '<div class="up-layout">' +
+      '<div class="card">' +
+      '<form id="up-form" onsubmit="handlePublishSong(event)">' +
+      '<div class="fg"><label>Song Title *</label><input class="txt-in" id="up-title" required value="' + esc(upState.title) + '" oninput="onUploadTitleInput(this.value);" placeholder="e.g. Raja Ji Humming Bass Mix"></div>' +
+      '<div class="fgrid">' +
+      '<div class="fg"><label>Folder / Category *</label>' +
+      '<div style="display:flex;gap:6px;"><select class="select-in" id="up-cat" onchange="onUpCatChange(this.value)">' + catOpts + '<option value="__NEW__">+ Create New Folder...</option></select>' +
+      '<button type="button" class="btn btn-cyan btn-sm" onclick="openNewFolderModal()">+ New Folder</button></div>' +
+      '<div class="preset-row">' + PRESET_CATS.slice(0,5).map(p => '<button type="button" class="preset-btn" onclick="pickPresetCat(' + jsArg(p.name) + ')">' + p.icon + ' ' + esc(p.name) + '</button>').join('') + '</div>' +
+      '<div class="save-path" id="up-save-path">📁 ' + esc(ownerName) + ' / ' + esc(upState.cat) + ' / song.mp3</div></div>' +
+      '<div class="fg"><label>BPM (for bass preview)</label><input class="txt-in" type="number" id="up-bpm" min="60" max="220" value="' + esc(upState.bpm) + '" oninput="onUploadBpmInput(this.value);"></div>' +
+      '</div>' +
+      '<div class="fg"><label>Upload Audio File (MP3 / WAV / M4A / OGG / FLAC)' + (cloudMode ? ' — Required for cloud publishing' : '') + '</label>' +
+      '<div class="dropzone" onclick="document.getElementById(\'up-audio-file\').click()">' +
+      '<input type="file" id="up-audio-file" accept="audio/*" class="hidden" onchange="onAudioFilePick(this.files[0])">' +
+      '<div id="up-audio-lbl">' + (upState.audioFile ? '🎵 <b>' + esc(upState.audioFile.name) + '</b> (' + fmtBytes(upState.audioFile.size) + ')' : (cloudMode ? 'Tap or Drop an audio file here (required in cloud mode)' : 'Tap or Drop MP3/WAV/M4A file here (Optional — leave blank for synth preview)')) + '</div>' +
+      '</div></div>' +
+      '<div class="fg"><label>Upload Thumbnail Poster (JPG / PNG / WebP)</label>' +
+      '<div class="dropzone" onclick="document.getElementById(\'up-thumb-file\').click()">' +
+      '<input type="file" id="up-thumb-file" accept="image/*" class="hidden" onchange="onThumbFilePick(this.files[0])">' +
+      '<div id="up-thumb-lbl">' + (upState.thumbInfo ? '🖼 ' + esc(upState.thumbInfo) : 'Tap or Drop Thumbnail Image here (auto-compressed &lt; 280 KB)') + '</div></div>' +
+      '<div style="display:flex;gap:8px;margin-top:6px;">' +
+      '<button type="button" class="btn btn-sm ' + (upState.thumbFit==='cover'?'btn-pri':'') + '" onclick="onUploadThumbFit(\'cover\');">Cover Crop</button>' +
+      '<button type="button" class="btn btn-sm ' + (upState.thumbFit==='contain'?'btn-pri':'') + '" onclick="onUploadThumbFit(\'contain\');">Full Poster (Contain)</button>' +
+      '<button type="button" class="btn btn-sm btn-cyan" onclick="genPosterNow()">✨ Neon SVG Poster</button></div></div>' +
+      (cloudMode ? '<p style="color:var(--amber);font-size:.8rem;">Cloud mode: only allowlisted Supabase admins can publish. Old local Admin/Remixer logins and external audio URLs do not authorize or upload cloud songs.</p>' : '<div class="fg"><label>Or External Audio URL (optional)</label><input class="txt-in" id="up-url" type="url" placeholder="https://example.com/song.mp3"></div>') +
+      '<div class="pbar"><div id="up-prog"></div></div>' +
+      '<div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-pri" style="flex:1;" type="submit">🚀 Publish Song</button></div>' +
+      '</form></div>' +
+      '<div class="card"><h3 style="margin:0 0 12px;">Live Card Preview</h3><div id="up-preview-box"></div></div>' +
+      '</div>' +
+      '<div class="card"><h3 style="margin:0 0 12px;">My Uploaded Songs (' + mySongs.length + ')</h3>' +
+      (mySongs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Folder</th><th>Size</th><th>DL</th><th>Action</th></tr></thead><tbody>' +
+      mySongs.map(s => '<tr><td><strong>' + esc(s.title) + '</strong></td><td>' + esc(s.category) + '</td><td>' + fmtBytes(s.sizeBytes) + '</td><td>' + (s.downloads||0) + '</td>' +
+      '<td>' + (cloudMode && s.cloudOwnerId !== cloudUser.id ? 'Uploader only' : (cloudMode ? '<button class="btn btn-sm btn-cyan" onclick="changeCloudSongThumbnail(' + jsArg(s.id) + ')">🖼 Change thumbnail</button> ' : '') + '<button class="btn btn-sm btn-del" onclick="deleteSong(' + jsArg(s.id) + ')">🗑 Delete</button>') + '</td></tr>').join('') +
+      '</tbody></table></div>' : '<div class="empty-box">You have not uploaded any songs yet.</div>') + '</div>';
+  }
+
+  window.onUploadTitleInput = function(value) {
+    upState.title = value;
+    syncUploadPreview();
+  };
+  window.onUploadBpmInput = function(value) {
+    upState.bpm = value;
+  };
+  window.onUploadThumbFit = function(fit) {
+    if (fit !== 'cover' && fit !== 'contain') return;
+    upState.thumbFit = fit;
+    syncUploadPreview();
+    renderAll();
+  };
+  window.onUpCatChange = function(val) {
+    if (val === '__NEW__') { openNewFolderModal(); return; }
+    upState.cat = val;
+    syncUploadPreview();
+  };
+  window.pickPresetCat = function(name) {
+    if (!db.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+      db.categories.push({ id: uid('cat'), name, icon: '🎵', createdBy: isAdminLoggedIn()?'Admin':'Remixer', createdAt: Date.now() });
+      saveDB();
+    }
+    upState.cat = name;
+    renderAll();
+  };
+  window.openNewFolderModal = function() {
+    openModal('📁 Create New Folder / Category',
+      '<form onsubmit="createFolderSubmit(event)">' +
+      '<div class="fg"><label>Folder / Category Name *</label><input class="txt-in" name="name" required maxlength="32" placeholder="e.g. Navratri Mix, Bhakti, Competition"></div>' +
+      '<div class="fg"><label>Emoji Icon</label><input class="txt-in" name="icon" value="🎵" maxlength="4"></div>' +
+      '<button class="btn btn-pri" type="submit" style="width:100%;">Create Folder</button></form>');
+  };
+  window.createFolderSubmit = function(e) {
+    e.preventDefault();
+    const name = e.target.name.value.trim();
+    const icon = e.target.icon.value.trim() || '📁';
+    if (!name) return;
+    if (db.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+      toast('Folder "' + esc(name) + '" already exists!', 'warn');
+    } else {
+      db.categories.push({ id: uid('cat'), name, icon, createdBy: isAdminLoggedIn() ? 'Owner Admin' : (getLoggedRemixer()?.djName || 'Remixer'), createdAt: Date.now() });
+      addLog('Created folder/category: ' + name);
+      saveDB();
+      toast('✓ Folder "' + esc(name) + '" created!', 'ok');
+    }
+    upState.cat = name;
+    closeModal(); renderAll();
+  };
+  window.onAudioFilePick = function(file) {
+    if (!file) return;
+    upState.audioFile = file;
+    if (!upState.title) upState.title = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+    document.getElementById('up-audio-lbl').innerHTML = '🎵 <b>' + esc(file.name) + '</b> (' + fmtBytes(file.size) + ')';
+    const ti = document.getElementById('up-title');
+    if (ti && !ti.value) ti.value = upState.title;
+    syncUploadPreview();
+  };
+  window.onThumbFilePick = function(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 720, scale = Math.min(1, maxW / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        upState.thumbDataUrl = c.toDataURL('image/jpeg', 0.8);
+        upState.thumbInfo = c.width + '×' + c.height + ' compressed (' + fmtBytes(upState.thumbDataUrl.length * 0.75) + ')';
+        document.getElementById('up-thumb-lbl').textContent = '🖼 ' + upState.thumbInfo;
+        syncUploadPreview();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  window.genPosterNow = function() {
+    const ownerName = isAdminLoggedIn() ? (db.admin_auth.ownerName || db.site_settings.brandName) : (getLoggedRemixer()?.djName || '');
+    upState.thumbDataUrl = makePosterDataUrl(upState.title || 'New DJ Remix', ownerName, upState.cat, '#ff2a5f');
+    upState.thumbInfo = 'Neon SVG Poster Ready';
+    syncUploadPreview();
+    renderAll();
+  };
+  function syncUploadPreview() {
+    const box = document.getElementById('up-preview-box');
+    const sp = document.getElementById('up-save-path');
+    const ownerName = isAdminLoggedIn() ? (db.admin_auth.ownerName || db.site_settings.brandName) : (getLoggedRemixer()?.djName || 'Remixer');
+    if (sp) sp.textContent = '📁 ' + ownerName + ' / ' + upState.cat + ' / ' + safeFile(upState.title || 'song') + '.mp3';
+    if (!box) return;
+    const fake = {
+      id: 'prev', title: upState.title || 'Untitled DJ Mix', remixerName: ownerName,
+      category: upState.cat, sizeBytes: upState.audioFile ? upState.audioFile.size : 520000,
+      downloads: 0, thumbDataUrl: upState.thumbDataUrl, thumbFit: upState.thumbFit
+    };
+    box.innerHTML = '<div style="max-width:280px;margin:0 auto;">' + renderSongItem(fake, true) + '</div>';
+  }
+  async function publishCloudSong(title, bpm, prog) {
+    if (!isAdminLoggedIn() || !cloudUser || !supabaseClient) throw new Error('Sign in with an allowlisted Supabase Auth admin before publishing.');
+    if (!upState.audioFile) throw new Error('Choose an audio file. Cloud publishing requires the audio file to be stored in Supabase Storage.');
+    const file = upState.audioFile;
+    const id = window.crypto && typeof window.crypto.randomUUID === 'function'
+      ? window.crypto.randomUUID()
+      : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, char => {
+        const random = Math.random() * 16 | 0;
+        return (char === 'x' ? random : (random & 0x3 | 0x8)).toString(16);
+      });
+    const extension = file.name.includes('.') ? file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') : 'audio';
+    const objectPath = cloudUser.id + '/' + id + '/' + safeFile(title) + (extension ? '.' + extension : '');
+    let thumbPath = '';
+    let uploaded = false, thumbUploaded = false;
+    try {
+      prog.style.width = '35%';
+      const { error: uploadError } = await supabaseClient.storage.from('edm-audio').upload(objectPath, file, {
+        contentType: file.type || 'application/octet-stream', upsert: false
+      });
+      if (uploadError) throw uploadError;
+      uploaded = true;
+      prog.style.width = '55%';
+      const posterBlob = await fetch(upState.thumbDataUrl || makePosterDataUrl(title, cloudAdmin.display_name || 'Cloud Admin', upState.cat, '#ff2a5f')).then(response => {
+        if (!response.ok) throw new Error('Could not prepare thumbnail image.');
+        return response.blob();
+      });
+      const thumbExtension = posterBlob.type === 'image/svg+xml' ? 'svg' : (posterBlob.type === 'image/png' ? 'png' : 'jpg');
+      thumbPath = cloudUser.id + '/' + id + '/poster.' + thumbExtension;
+      const { error: thumbError } = await supabaseClient.storage.from('edm-audio').upload(thumbPath, posterBlob, {
+        contentType: posterBlob.type || 'image/jpeg', upsert: false
+      });
+      if (thumbError) throw thumbError;
+      thumbUploaded = true;
+      prog.style.width = '72%';
+      const row = {
+        id, owner_id: cloudUser.id, title, category: upState.cat, remixer_name: cloudAdmin.display_name || cloudUser.email || 'Cloud Admin',
+        audio_path: objectPath, audio_file_name: file.name, thumb_path: thumbPath, thumb_fit: upState.thumbFit, size_bytes: file.size,
+        bpm, downloads: 0, status: 'published'
+      };
+      const { data, error: insertError } = await supabaseClient.from('cloud_songs').insert(row).select('*').single();
+      if (insertError) throw insertError;
+      mergeCloudSong(data);
+      addLog('Published cloud song: ' + title);
+      prog.style.width = '100%';
+      upState = { audioFile: null, audioDur: 0, thumbDataUrl: '', thumbFit: 'contain', thumbInfo: '', cat: upState.cat, title: '', bpm: 132 };
+      toast('🚀 Song uploaded to Supabase and published for all devices.', 'ok');
+      goPage('home');
+    } catch (error) {
+      const cleanupPaths = [];
+      if (uploaded) cleanupPaths.push(objectPath);
+      if (thumbUploaded) cleanupPaths.push(thumbPath);
+      if (cleanupPaths.length) {
+        const { error: cleanupError } = await supabaseClient.storage.from('edm-audio').remove(cleanupPaths);
+        if (cleanupError) console.error('Cloud upload cleanup failed:', cleanupError);
+      }
+      prog.style.width = '0%';
+      console.error('Cloud publish failed:', error);
+      toast('Cloud upload failed; song was not published. ' + esc(error.message || error), 'err', 8000);
+    }
+  }
+  window.changeCloudSongThumbnail = function(songId) {
+    if (!cloudMode || !isAdminLoggedIn()) return;
+    const song = db.songs.find(item => item.id === songId && item.cloudSynced);
+    if (!song || song.cloudOwnerId !== cloudUser.id) { toast('Only the original uploader can change this thumbnail.', 'warn'); return; }
+    const picker = document.createElement('input');
+    picker.type = 'file'; picker.accept = 'image/*'; picker.style.display = 'none';
+    picker.onchange = () => {
+      const file = picker.files && picker.files[0];
+      picker.remove();
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => toast('Could not read the selected thumbnail.', 'err');
+      reader.onload = event => {
+        const image = new Image();
+        image.onerror = () => toast('Selected file is not a readable image.', 'err');
+        image.onload = async () => {
+          let uploadedPath = '';
+          try {
+            const maxW = 720, scale = Math.min(1, maxW / image.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+            const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error('Thumbnail compression failed.')), 'image/jpeg', 0.82));
+            uploadedPath = cloudUser.id + '/' + song.id + '/poster-' + Date.now() + '.jpg';
+            const { error: uploadError } = await supabaseClient.storage.from('edm-audio').upload(uploadedPath, blob, { contentType: 'image/jpeg', upsert: false });
+            if (uploadError) throw uploadError;
+            const { data, error: updateError } = await supabaseClient.from('cloud_songs')
+              .update({ thumb_path: uploadedPath, thumb_fit: song.thumbFit || 'contain' })
+              .eq('id', song.id).eq('owner_id', cloudUser.id).select('*').single();
+            if (updateError) throw updateError;
+            mergeCloudSong(data);
+            if (song.thumbPath) {
+              const { error: removeError } = await supabaseClient.storage.from('edm-audio').remove([song.thumbPath]);
+              if (removeError) console.warn('Old thumbnail cleanup failed:', removeError);
+            }
+            toast('Thumbnail updated. It will appear on other devices too.', 'ok');
+            renderAll();
+          } catch (error) {
+            if (uploadedPath) await supabaseClient.storage.from('edm-audio').remove([uploadedPath]);
+            toast('Thumbnail update failed: ' + esc(error.message || error), 'err', 8000);
+          }
+        };
+        image.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    document.body.appendChild(picker);
+    picker.click();
+  };
+  window.handlePublishSong = async function(e) {
+    e.preventDefault();
+    if (!canUpload()) { toast(cloudMode ? 'Cloud publishing requires an allowlisted Supabase Auth admin.' : 'Upload permission required.', 'err'); return; }
+    const prog = document.getElementById('up-prog');
+    prog.style.width = '30%';
+    const title = document.getElementById('up-title').value.trim();
+    const bpm = Number(document.getElementById('up-bpm').value) || 132;
+    const urlInput = document.getElementById('up-url');
+    const url = urlInput ? urlInput.value.trim() : '';
+    if (cloudMode) {
+      try { await publishCloudSong(title, bpm, prog); }
+      catch (error) { prog.style.width = '0%'; toast('Cloud upload failed; song was not published. ' + esc(error.message || error), 'err', 8000); }
+      return;
+    }
+    const rem = getLoggedRemixer();
+    const ownerType = isAdminLoggedIn() ? 'admin' : 'remixer';
+    const remixerName = isAdminLoggedIn() ? (db.admin_auth.ownerName || db.site_settings.brandName) : rem.djName;
+
+    let audioMediaId = null, sizeBytes = 520000, audioFileName = '', audioExt = 'wav';
+    if (upState.audioFile) {
+      audioMediaId = uid('aud');
+      audioFileName = upState.audioFile.name;
+      audioExt = audioFileName.includes('.') ? audioFileName.split('.').pop().toLowerCase() : 'mp3';
+      sizeBytes = upState.audioFile.size;
+      const saved = await putMedia(audioMediaId, upState.audioFile, { title, name: audioFileName });
+      if (!saved) toast('IndexedDB unavailable — audio cached for current session only.', 'warn');
+    }
+    prog.style.width = '75%';
+    const song = {
+      id: uid('song'), title, category: upState.cat, bpm,
+      ownerType, remixerId: isAdminLoggedIn() ? '__admin__' : rem.id,
+      remixerName,
+      audioMediaId, audioFileName, audioExt, audioUrl: url || '',
+      thumbDataUrl: upState.thumbDataUrl || makePosterDataUrl(title, remixerName, upState.cat, '#ff2a5f'),
+      thumbFit: upState.thumbFit,
+      sizeBytes, downloads: 0, status: 'published', createdAt: Date.now()
+    };
+    if (upState.audioFile) audioBlobCache.set(song.id, upState.audioFile);
+    db.songs.unshift(song);
+    addLog('Published song: ' + title + ' by ' + remixerName + ' (' + upState.cat + ')');
+    saveDB();
+    prog.style.width = '100%';
+    upState = { audioFile: null, audioDur: 0, thumbDataUrl: '', thumbFit: 'contain', thumbInfo: '', cat: upState.cat, title: '', bpm: 132 };
+    toast('🚀 Song "' + esc(title) + '" published! Now visible on Main Page & inside ' + esc(remixerName) + ' folder.', 'ok');
+    goPage('home');
+  };
+
+  /* =====================================================================
+     13. SINGLE-OWNER ADMIN AUTH & FULL ADMIN PANEL
+     ===================================================================== */
+  function renderAdminAuthGate() {
+    if (cloudMode) {
+      const stateText = !cloudConfigValid ? '<p style="color:var(--err);">Cloud setup incomplete. Enter both Project URL and anon/publishable key.</p>' :
+        (!cloudReady ? '<p style="color:var(--mut);">Checking Supabase session and cloud admin access…</p>' :
+          (!supabaseClient ? '<p style="color:var(--err);">Supabase client unavailable. Check network access and CDN loading.</p>' : ''));
+      return '<div class="auth-wrap"><div class="card">' +
+        '<span class="badge badge-cyan" style="margin-bottom:8px;">Supabase Cloud Admin</span>' +
+        '<h2 style="margin:0 0 6px;">Cloud Admin Sign In</h2>' +
+        '<p style="color:var(--mut);font-size:.82rem;">Sign in with a Supabase Auth email/password account that was explicitly added to <b>cloud_admins</b>. Local Admin and Remixer passwords do not grant cloud access.</p>' + stateText +
+        (supabaseClient ? '<form onsubmit="handleCloudAdminLogin(event)">' +
+          '<div class="fg"><label>Email *</label><input class="txt-in" type="email" name="email" autocomplete="username" required></div>' +
+          '<div class="fg"><label>Password *</label><input class="txt-in" type="password" name="password" autocomplete="current-password" required></div>' +
+          '<button class="btn btn-pri" style="width:100%;" type="submit">Sign In to Cloud Admin</button></form>' : '') +
+        '<div style="margin-top:12px;text-align:center;"><button class="btn btn-sm" onclick="goPage(\'home\')">← Home</button></div></div></div>';
+    }
+    if (!db.admin_auth.isClaimed) {
+      return '<div class="auth-wrap"><div class="card">' +
+        '<span class="badge badge-amber" style="margin-bottom:8px;">One-Time Owner Setup</span>' +
+        '<h2 style="margin:0 0 6px;">🛡 Create Owner Admin Account</h2>' +
+        '<p style="color:var(--mut);font-size:.82rem;margin:0 0 14px;">This setup appears <b>only once</b>. After submitting, Admin Sign Up locks permanently so only you can sign in.</p>' +
+        '<form onsubmit="handleAdminSetup(event)">' +
+        '<div class="fg"><label>Owner Name *</label><input class="txt-in" name="ownerName" required value="Virendra Chaurasiya"></div>' +
+        '<div class="fgrid"><div class="fg"><label>Username *</label><input class="txt-in" name="username" required placeholder="virendraadmin"></div>' +
+        '<div class="fg"><label>10-Digit Mobile *</label><input class="txt-in" name="mobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210"></div></div>' +
+        '<div class="fg"><label>Gmail ID *</label><input class="txt-in" type="email" name="gmail" required placeholder="owner@gmail.com"></div>' +
+        '<div class="fg"><label>Strong Password (min 6 chars) *</label><div class="pw-row"><input class="txt-in" id="ad-pw" type="password" name="pw" minlength="6" required placeholder="Enter password"><button type="button" class="pw-eye" onclick="togPw(\'ad-pw\')">👁</button></div><div class="str-bar"><div id="ad-str"></div></div></div>' +
+        '<div class="fg"><label>Secret Recovery Code * (save safely!)</label><input class="txt-in" name="rec" required minlength="4" placeholder="e.g. VB-EDM-2026"></div>' +
+        '<button class="btn btn-pri" type="submit" style="width:100%;">🔒 Claim Permanent Owner Admin</button></form></div></div>';
+    }
+    if (state.adminForgot) {
+      return '<div class="auth-wrap"><div class="card"><h2 style="margin:0 0 8px;">Reset Admin Password</h2>' +
+        '<form onsubmit="handleAdminReset(event)">' +
+        '<div class="fg"><label>Secret Recovery Code *</label><input class="txt-in" name="rec" required></div>' +
+        '<div class="fg"><label>New Password *</label><input class="txt-in" type="password" name="pw" minlength="6" required></div>' +
+        '<div style="display:flex;gap:8px;"><button class="btn btn-pri" type="submit" style="flex:1;">Reset Password</button>' +
+        '<button type="button" class="btn" onclick="state.adminForgot=false;renderAll();">Cancel</button></div></form></div></div>';
+    }
+    const locked = db.admin_auth.lockUntil && Date.now() < db.admin_auth.lockUntil;
+    return '<div class="auth-wrap"><div class="card">' +
+      '<span class="badge badge-ok" style="margin-bottom:8px;">🔒 Locked — Owner Only</span>' +
+      '<h2 style="margin:0 0 6px;">Admin Sign In</h2>' +
+      (locked ? '<div style="padding:10px;border-radius:8px;background:rgba(239,68,68,.16);border:1px solid var(--err);margin-bottom:10px;">Too many failed attempts. Wait ' + Math.ceil((db.admin_auth.lockUntil-Date.now())/1000) + 's.</div>' : '') +
+      '<form onsubmit="handleAdminLogin(event)">' +
+      '<div class="fg"><label>Username, Gmail or Mobile *</label><input class="txt-in" name="id" required></div>' +
+      '<div class="fg"><label>Password *</label><div class="pw-row"><input class="txt-in" id="adl-pw" type="password" name="pw" required><button type="button" class="pw-eye" onclick="togPw(\'adl-pw\')">👁</button></div></div>' +
+      '<button class="btn btn-pri" style="width:100%;" type="submit" ' + (locked?'disabled':'') + '>Sign In as Owner Admin</button></form>' +
+      '<div style="margin-top:12px;display:flex;justify-content:space-between;">' +
+      '<button class="btn btn-sm" onclick="state.adminForgot=true;renderAll();">Forgot Password?</button>' +
+      '<button class="btn btn-sm" onclick="goPage(\'home\')">← Home</button></div></div></div>';
+  }
+  window.handleCloudAdminLogin = async function(e) {
+    e.preventDefault();
+    if (!cloudMode || !supabaseClient) { toast('Supabase cloud is not available.', 'err'); return; }
+    const form = e.target;
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
+    if (error || !data.user) { toast('Supabase sign in failed: ' + esc(error ? error.message : 'No user returned.'), 'err'); return; }
+    try {
+      const allowed = await verifyCloudAdmin(data.user);
+      if (!allowed) {
+        await supabaseClient.auth.signOut();
+        cloudUser = null; cloudAdmin = null; cloudReady = true;
+        toast('Sign in succeeded, but this user is not in the cloud_admins allowlist.', 'err');
+        renderAll(); return;
+      }
+      cloudUser = data.user; cloudAdmin = allowed; cloudReady = true;
+      toast('Cloud Admin signed in. Publishing is enabled for this allowlisted account.', 'ok');
+      renderAll();
+    } catch (error) {
+      await supabaseClient.auth.signOut();
+      cloudUser = null; cloudAdmin = null;
+      toast('Could not verify cloud admin allowlist: ' + esc(error.message || error), 'err');
+      renderAll();
+    }
+  };
+  function renderAdminPanel() {
+    if (!isAdminLoggedIn()) return renderAdminAuthGate();
+    if (cloudMode) {
+      const cloudSongs = db.songs.filter(song => song.cloudSynced).sort((a, b) => b.createdAt - a.createdAt);
+      return '<div class="sec-head"><div><h2 class="sec-title">🛡 Cloud Admin Panel</h2><small>Signed in as ' + esc(cloudAdmin.display_name || cloudUser.email) + ' · Supabase Auth</small></div>' +
+        '<button class="btn btn-sm" onclick="adminSignOut()">Sign out</button></div>' +
+        '<div class="card"><h3 style="margin-top:0;">Cloud published songs (' + cloudSongs.length + ')</h3>' +
+        (cloudSongs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Size</th><th>Action</th></tr></thead><tbody>' +
+          cloudSongs.map(song => '<tr><td><strong>' + esc(song.title) + '</strong></td><td>' + esc(song.category) + '</td><td>' + fmtBytes(song.sizeBytes) + '</td><td>' +
+            (song.cloudOwnerId === cloudUser.id ? '<button class="btn btn-sm btn-del" onclick="deleteSong(' + jsArg(song.id) + ')">Delete</button>' : 'Owner only') + '</td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No cloud songs published yet. Upload audio from the Cloud Admin account.</div>') +
+        '</div><p style="color:var(--mut);font-size:.8rem;">Cloud mode manages song metadata and audio only. Existing local admin settings, requests, remixer accounts and local-only songs are not synced.</p>';
+    }
+
+    const tabs = [
+      ['dash', '📊 Dashboard'], ['songs', '🎵 Songs'], ['remixers', '🎧 Remixers'],
+      ['cats', '📁 Categories'], ['reqs', '🎤 Requests'], ['db', '🗂 Activity'], ['settings', '⚙️ Settings']
+    ];
+    const pending = getPendingRemixers();
+    const activeTab = tabs.some(([key]) => key === state.admTab) ? state.admTab : 'dash';
+    let panel = '';
+
+    if (activeTab === 'dash') {
+      const downloads = db.songs.reduce((sum, song) => sum + (Number(song.downloads) || 0), 0);
+      panel = '<div class="kpi-grid">' +
+        '<div class="kpi"><div class="kpi-val">' + db.songs.length + '</div><div class="kpi-lbl">Published songs</div></div>' +
+        '<div class="kpi"><div class="kpi-val">' + db.remixers.length + '</div><div class="kpi-lbl">Registered remixers</div></div>' +
+        '<div class="kpi"><div class="kpi-val">' + pending.length + '</div><div class="kpi-lbl">Pending approvals</div></div>' +
+        '<div class="kpi"><div class="kpi-val">' + downloads + '</div><div class="kpi-lbl">Song downloads</div></div></div>' +
+        (pending.length ? '<div class="urgent-bar"><strong>Remixer approvals need attention</strong>' + pending.map(r =>
+          '<div class="pending-item"><span><b>' + esc(r.djName) + '</b> · ' + esc(r.gmail) + '</span>' +
+          '<button class="btn btn-sm btn-pri" onclick="setRemixerStatus(' + jsArg(r.id) + ',\'approved\')">✓ Approve</button></div>'
+        ).join('') + '</div>' : '') +
+        '<div class="card"><h3 style="margin-top:0;">Recent activity</h3>' +
+        (db.activity_logs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Activity</th><th>Time</th></tr></thead><tbody>' +
+          db.activity_logs.slice(0, 12).map(log => '<tr><td>' + esc(log.msg) + '</td><td>' + esc(fmtDate(log.at)) + '</td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No activity recorded yet.</div>') + '</div>';
+    } else if (activeTab === 'songs') {
+      panel = '<div class="sec-head"><h2 class="sec-title">Songs (' + db.songs.length + ')</h2><button class="btn btn-sm" onclick="goPage(\'upload\')">＋ Upload song</button></div>' +
+        (db.songs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Remixer</th><th>Category</th><th>Downloads</th><th>Action</th></tr></thead><tbody>' +
+          db.songs.map(song => '<tr><td><strong>' + esc(song.title) + '</strong></td><td>' + esc(song.remixerName) + '</td><td>' + esc(song.category) + '</td><td>' + (Number(song.downloads) || 0) + '</td><td><button class="btn btn-sm btn-del" onclick="deleteSong(' + jsArg(song.id) + ')">Delete</button></td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No songs have been published yet.</div>');
+    } else if (activeTab === 'remixers') {
+      panel = '<div class="sec-head"><h2 class="sec-title">Remixers (' + db.remixers.length + ')</h2></div>' +
+        (db.remixers.length ? '<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>City</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          db.remixers.map(r => '<tr><td><strong>' + esc(r.djName) + '</strong></td><td>' + esc(r.gmail) + '<br>' + esc(r.mobile) + '</td><td>' + esc(r.city || '—') + '</td><td>' + esc(r.status) + '</td><td>' +
+            (r.status === 'pending' ? '<button class="btn btn-sm btn-pri" onclick="setRemixerStatus(' + jsArg(r.id) + ',\'approved\')">Approve</button> ' : '') +
+            (r.status !== 'rejected' ? '<button class="btn btn-sm btn-del" onclick="setRemixerStatus(' + jsArg(r.id) + ',\'rejected\')">Reject</button>' : '') +
+            '</td></tr>').join('') + '</tbody></table></div>' : '<div class="empty-box">No remixer registrations yet.</div>');
+    } else if (activeTab === 'cats') {
+      panel = '<div class="sec-head"><h2 class="sec-title">Categories (' + db.categories.length + ')</h2><button class="btn btn-sm btn-pri" onclick="openNewFolderModal()">＋ Add category</button></div>' +
+        (db.categories.length ? '<div class="tbl-wrap"><table><thead><tr><th>Category</th><th>Created by</th><th>Action</th></tr></thead><tbody>' +
+          db.categories.map(cat => '<tr><td>' + esc(cat.icon || '📁') + ' ' + esc(cat.name) + '</td><td>' + esc(cat.createdBy || '—') + '</td><td><button class="btn btn-sm btn-del" onclick="removeAdminCategory(' + jsArg(cat.id) + ')">Delete</button></td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No categories available.</div>');
+    } else if (activeTab === 'reqs') {
+      panel = '<div class="sec-head"><h2 class="sec-title">Song requests (' + db.song_requests.length + ')</h2></div>' +
+        (db.song_requests.length ? '<div class="tbl-wrap"><table><thead><tr><th>Song</th><th>Requested by</th><th>Note</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          db.song_requests.map(req => '<tr><td><strong>' + esc(req.song) + '</strong></td><td>' + esc(req.by) + '</td><td>' + esc(req.note || '—') + '</td><td>' + esc(req.status || 'pending') + '</td><td><button class="btn btn-sm" onclick="removeSongRequest(' + jsArg(req.id) + ')">Done / Remove</button></td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No song requests yet.</div>');
+    } else if (activeTab === 'db') {
+      panel = '<div class="sec-head"><h2 class="sec-title">Activity log (' + db.activity_logs.length + ')</h2></div>' +
+        (db.activity_logs.length ? '<div class="tbl-wrap"><table><thead><tr><th>Activity</th><th>Time</th></tr></thead><tbody>' +
+          db.activity_logs.map(log => '<tr><td>' + esc(log.msg) + '</td><td>' + esc(fmtDate(log.at)) + '</td></tr>').join('') +
+          '</tbody></table></div>' : '<div class="empty-box">No activity recorded yet.</div>');
+    } else {
+      panel = '<div class="card"><h2 style="margin-top:0;">Site settings</h2><form onsubmit="saveAdminSettings(event)">' +
+        '<div class="fg"><label>Site name</label><input class="txt-in" name="brandName" maxlength="60" required value="' + esc(db.site_settings.brandName) + '"></div>' +
+        '<div class="fg"><label>Tagline</label><input class="txt-in" name="tagline" maxlength="100" value="' + esc(db.site_settings.tagline) + '"></div>' +
+        '<div class="fg"><label>Theme</label><select class="select-in" name="theme">' + ['red', 'cyan', 'lime'].map(theme => '<option value="' + theme + '" ' + (db.site_settings.theme === theme ? 'selected' : '') + '>' + theme[0].toUpperCase() + theme.slice(1) + '</option>').join('') + '</select></div>' +
+        '<button class="btn btn-pri" type="submit">Save settings</button></form></div>';
+    }
+
+    return '<div class="sec-head"><div><h2 class="sec-title">🛡 Owner Admin Panel</h2><small>Signed in as ' + esc(db.admin_auth.ownerName || db.site_settings.brandName) + '</small></div>' +
+      '<button class="btn btn-sm" onclick="adminSignOut()">Sign out</button></div>' +
+      '<div class="adm-layout"><nav class="adm-side">' + tabs.map(([key, label]) =>
+        '<button class="adm-tab ' + (activeTab === key ? 'act' : '') + '" onclick="state.admTab=' + jsArg(key) + ';renderAll();">' + label + (key === 'remixers' && pending.length ? '<span class="badge badge-amber">' + pending.length + '</span>' : '') + '</button>'
+      ).join('') + '</nav><section>' + panel + '</section></div>';
+  }
+  window.setRemixerStatus = function(id, status) {
+    if (!isAdminLoggedIn()) return;
+    const remixer = db.remixers.find(item => item.id === id);
+    if (!remixer || !['approved', 'rejected'].includes(status)) return;
+    remixer.status = status;
+    addLog('Remixer ' + status + ': ' + remixer.djName);
+    saveDB(); renderAll();
+  };
+  window.deleteSong = async function(id) {
+    if (cloudMode) {
+      const song = db.songs.find(item => item.id === id && item.cloudSynced);
+      if (!isAdminLoggedIn() || !song) { toast('Only cloud-published songs can be deleted in cloud mode.', 'warn'); return; }
+      if (song.cloudOwnerId !== cloudUser.id) { toast('Only the Supabase account that uploaded this song can delete it.', 'warn'); return; }
+      try {
+        const mediaPaths = [song.audioPath, song.thumbPath].filter(Boolean);
+        if (mediaPaths.length) {
+          const { error: storageError } = await supabaseClient.storage.from('edm-audio').remove(mediaPaths);
+          if (storageError) throw storageError;
+        }
+        const { error } = await supabaseClient.from('cloud_songs').delete().eq('id', song.id);
+        if (error) throw error;
+        removeCloudSong(song.id);
+        toast('Cloud song and its audio object deleted.', 'ok');
+      } catch (error) {
+        console.error('Cloud song deletion failed:', error);
+        toast('Cloud delete failed: ' + esc(error.message || error), 'err', 8000);
+      }
+      return;
+    }
+    if (!isAdminLoggedIn() && !(getLoggedRemixer() && db.songs.some(song => song.id === id && song.remixerId === session.id))) return;
+    const song = db.songs.find(item => item.id === id);
+    if (!song) return;
+    db.songs = db.songs.filter(item => item.id !== id);
+    if (song.audioMediaId) await delMedia(song.audioMediaId);
+    db.user_favorites = db.user_favorites.filter(songId => songId !== id);
+    addLog('Deleted song: ' + song.title);
+    saveDB(); renderAll();
+  };
+  window.removeAdminCategory = function(id) {
+    if (!isAdminLoggedIn()) return;
+    db.categories = db.categories.filter(category => category.id !== id);
+    saveDB(); renderAll();
+  };
+  window.removeSongRequest = function(id) {
+    if (!isAdminLoggedIn()) return;
+    db.song_requests = db.song_requests.filter(request => request.id !== id);
+    saveDB(); renderAll();
+  };
+  window.saveAdminSettings = function(event) {
+    event.preventDefault();
+    if (!isAdminLoggedIn()) return;
+    const form = event.target;
+    db.site_settings.brandName = form.brandName.value.trim();
+    db.site_settings.tagline = form.tagline.value.trim();
+    db.site_settings.theme = form.theme.value;
+    addLog('Updated site settings');
+    saveDB(); renderAll();
+    toast('Settings saved.', 'ok');
+  };
+  window.adminSignOut = function() {
+    if (cloudMode && supabaseClient) {
+      cloudUser = null; cloudAdmin = null; cloudReady = true;
+      supabaseClient.auth.signOut().catch(error => toast('Cloud sign out failed: ' + esc(error.message || error), 'err'));
+    }
+    saveSession(null);
+    state.page = 'admin';
+    renderAll();
+  };
+  window.updStr = function(v) {
+    const el = document.getElementById('ad-str'); if (!el) return;
+    let s = 0; if (v.length >= 6) s += 35; if (/[A-Z]/.test(v)) s += 20; if (/[0-9]/.test(v)) s += 20; if (/[^A-Za-z0-9]/.test(v)) s += 25;
+    el.style.width = s + '%';
+    el.style.background = s < 50 ? '#ef4444' : (s < 80 ? '#fbbf24' : '#10b981');
+  };
+  window.handleAdminSetup = function(e) {
+    e.preventDefault();
+    if (cloudMode) return;
+    const f = e.target;
+    const salt = makeSalt(), rsalt = makeSalt();
+    db.admin_auth = {
+      isClaimed: true,
+      ownerName: f.ownerName.value.trim(),
+      username: f.username.value.trim().toLowerCase(),
+      gmail: f.gmail.value.trim().toLowerCase(),
+      mobile: f.mobile.value.trim(),
+      salt, passwordHash: hashPw(f.pw.value, salt),
+      recoverySalt: rsalt, recoveryHash: hashPw(f.rec.value.trim(), rsalt),
+      failedAttempts: 0, lockUntil: 0, createdAt: Date.now()
+    };
+    addLog('Owner Admin account permanently claimed by ' + db.admin_auth.ownerName);
+    saveDB();
+    saveSession({ role: 'admin', name: db.admin_auth.ownerName });
+    toast('✓ Owner Admin registered & permanently locked!', 'ok');
+    renderAll();
+  };
+  window.handleAdminLogin = function(e) {
+    e.preventDefault();
+    if (cloudMode) { toast('Use Supabase Cloud Admin sign-in. Local credentials cannot authorize cloud access.', 'warn'); return; }
+    if (db.admin_auth.lockUntil && Date.now() < db.admin_auth.lockUntil) return;
+    const id = e.target.id.value.trim().toLowerCase();
+    const pw = e.target.pw.value;
+    const okId = (id === db.admin_auth.username || id === db.admin_auth.gmail || id === db.admin_auth.mobile);
+    const okPw = hashPw(pw, db.admin_auth.salt) === db.admin_auth.passwordHash;
+    if (!okId || !okPw) {
+      db.admin_auth.failedAttempts = (db.admin_auth.failedAttempts || 0) + 1;
+      if (db.admin_auth.failedAttempts >= 5) { db.admin_auth.lockUntil = Date.now() + 60000; db.admin_auth.failedAttempts = 0; }
+      saveDB(); toast('Invalid Admin credentials.', 'err'); renderAll(); return;
+    }
+    db.admin_auth.failedAttempts = 0; db.admin_auth.lockUntil = 0;
+    saveDB(); saveSession({ role: 'admin', name: db.admin_auth.ownerName });
+    toast('Welcome back, Owner Admin!', 'ok'); renderAll();
+  };
+  window.handleAdminReset = function(e) {
+    e.preventDefault();
+    if (cloudMode) return;
+    if (hashPw(e.target.rec.value.trim(), db.admin_auth.recoverySalt) !== db.admin_auth.recoveryHash) {
+      toast('Wrong recovery code.', 'err'); return;
+    }
+    const salt = makeSalt();
+    db.admin_auth.salt = salt;
+    db.admin_auth.passwordHash = hashPw(e.target.pw.value, salt);
+    state.adminForgot = false;
+    addLog('Admin password reset via recovery code');
+    saveDB(); toast('✓ Password updated! Sign in now.', 'ok'); renderAll();
+  };
+
+  /* =====================================================================
+     14. MASTER RENDER
+     ===================================================================== */
+  function renderAll() {
+    applyTheme();
+    renderNav();
+    const root = document.getElementById('app-root');
+    if (state.page === 'home') {
+      root.innerHTML = renderHome();
+      renderMainTracksIfHome();
+      renderFoldersSection();
+      renderAddRemixerPortal();
+    } else if (state.page === 'favorites') root.innerHTML = renderFavorites();
+    else if (state.page === 'history') root.innerHTML = renderHistory();
+    else if (state.page === 'remixer-auth') root.innerHTML = renderRemixerAuth();
+    else if (state.page === 'upload') {
+      root.innerHTML = renderUploadStudio();
+      syncUploadPreview();
+    } else if (state.page === 'admin') root.innerHTML = renderAdminPanel();
+  }
+
+  /* Exposure for inline handlers */
+  window.state = state;
+  window.db = db;
+  window.saveDB = saveDB;
+  window.renderAll = renderAll;
+  window.renderMainTracksIfHome = renderMainTracksIfHome;
+  window.renderFoldersSection = renderFoldersSection;
+  window.syncUploadPreview = syncUploadPreview;
+
+  /* Mobile vs Desktop mini-player controls helper */
+  function adjustMiniControls() {
+    const m = document.querySelector('.mob-mp-btns');
+    if (m) m.style.display = window.innerWidth <= 820 ? 'flex' : 'none';
+  }
+  window.addEventListener('resize', adjustMiniControls);
+
+  async function boot() {
+    if (cloudMode) await initializeCloud();
+    else validateSession();
+    renderAll();
+    adjustMiniControls();
+    syncPlayerUI();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
